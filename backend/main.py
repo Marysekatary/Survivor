@@ -19,5 +19,9 @@ def get_db():
         db.close()
 
 @app.get("/")
-def root():
+def root() -> dict:
     return {"message": "Backend is running"}
+
+@app.get("/login")
+def read_users(db: Session = Depends(get_db)) -> dict:
+    return {}
