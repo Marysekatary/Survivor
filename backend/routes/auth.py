@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
 from backend.models import User
-from backend.schemas import RegisterIn, LoginIn, UserOut
+from backend.schema import RegisterIn, LoginIn, UserOut
 from backend.auth_utils import hash_password, verify_password
 from backend.jwt_utils import create_access_token
 
