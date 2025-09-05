@@ -1,16 +1,19 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr, Field
 
-class UserCreate(BaseModel):
-    username: str
+class RegisterIn(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+    name: str
+    role: str
+
+class LoginIn(BaseModel):
+    email: EmailStr
     password: str
 
-class UserLogin(BaseModel):
-    username: str
-    password: str
-
-class UserResponse(BaseModel):
+class UserOut(BaseModel):
     id: int
-    username: str
-
+    email: EmailStr
+    name: str
+    role: str
     class Config:
-        orm_mode = True
+        from_attributes = True
