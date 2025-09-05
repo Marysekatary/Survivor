@@ -33,6 +33,18 @@ services:
     ports:
       - "8000:8000"
 
+  frontend:
+    build: ./frontend
+    container_name: next_app
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+
   caddy:
     image: caddy:2
     container_name: caddy_server
@@ -44,6 +56,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile
     depends_on:
       - backend
+      - frontend
 
 volumes:
   postgres_data:

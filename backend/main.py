@@ -1,12 +1,16 @@
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
+import os
 from sqlalchemy.orm import Session
 from backend.database import Base, engine, SessionLocal
 import backend.models as models
 from backend.api_fetching import fetch_api_async
+from backend.routes import auth
 from backend.ingest import (
     insert_users, insert_founders, insert_investors, insert_startups_and_founders,
     insert_news, insert_partners, insert_events
 )
+
 
 app = FastAPI()
 
@@ -48,10 +52,23 @@ def get_db():
     finally:
         db.close()
 
-@app.get("/")
-async def root():
-    return {"message": "Backend is running"}
+#---------------------------------------------------
+# Chat gpt : still need to be understand (no time)
 
-@app.get("/login")
-def read_users(db: Session = Depends(get_db)) -> dict:
-    return {}
+# Allow the Front to call the API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Mount endpoints under /api/.../*
+app.include_router(auth.router, prefix="/api")
+
+
+@app.get("/api/health")
+async def health():
+    return {"status": "ok"}
+#---------------------------------------------------
