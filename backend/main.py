@@ -52,8 +52,6 @@ def get_db():
     finally:
         db.close()
 
-
-# Allow the Front to call the API
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")],
@@ -62,7 +60,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount endpoints under /api/.../*
+# Mount endpoint under /api/.../*
 app.include_router(auth.router, prefix="/api")
 
 

@@ -18,7 +18,7 @@ export default function LoginPage() {
     });
     if (response.ok) {
       const data = await response.json();
-      const token = data.token;
+      const token = data.access_token;
       Cookies.set('token', token, { expires: 7, sameSite: 'strict' });
       router.push('/profile');
     } else {
