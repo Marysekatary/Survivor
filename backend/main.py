@@ -52,8 +52,6 @@ def get_db():
     finally:
         db.close()
 
-#---------------------------------------------------
-# Chat gpt : still need to be understand (no time)
 
 # Allow the Front to call the API
 app.add_middleware(
@@ -71,4 +69,3 @@ app.include_router(auth.router, prefix="/api")
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
-#---------------------------------------------------
