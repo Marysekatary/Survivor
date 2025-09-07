@@ -1,4 +1,3 @@
-# backend/routes/auth.py
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
@@ -16,10 +15,8 @@ def get_db():
     finally:
         db.close()
 
-# ---------- REGISTER ----------
 @router.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterIn, db: Session = Depends(get_db)):
-    # email unique
     if db.query(User).filter(User.email == payload.email).first():
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -28,8 +25,8 @@ def register(payload: RegisterIn, db: Session = Depends(get_db)):
 
     user = User(
         email=payload.email,
-        name=payload.name,
-        role=payload.role,
+        name="Anonymous",
+        role="startup",
         hashed_password=hash_password(payload.password),
     )
     db.add(user)
@@ -37,11 +34,9 @@ def register(payload: RegisterIn, db: Session = Depends(get_db)):
     db.refresh(user)
     return user
 
-# ---------- LOGIN ----------
 @router.post("/login")
 def login(payload: LoginIn, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == payload.email).first()
-    # .hashed_password peut être NULL pour des comptes importés → protège la vérif
     if not user or not verify_password(payload.password, user.hashed_password or ""):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
 

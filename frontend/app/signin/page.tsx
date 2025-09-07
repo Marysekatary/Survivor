@@ -1,7 +1,6 @@
 'use client';
 import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import Cookies from 'js-cookie';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -22,23 +21,19 @@ export default function SignUpPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
+
       if (response.ok) {
-        const data = await response.json();
-        const token = data.access_token;
-        Cookies.set('token', token, {
-          expires: 7,
-          sameSite: 'strict',
-          secure: process.env.NODE_ENV === 'production',
-        });
-        router.push('/profile');
+        router.push('/login');
       } else {
-        setError('Error signing up');
+        const data = await response.json();
+        setError(data.detail || 'Error signing up');
       }
     } catch (err) {
       console.error(err);
       setError('An error occurred');
     }
   }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-300 via-pink-200 from-purple-200 p-6">
       <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
@@ -78,7 +73,12 @@ export default function SignUpPage() {
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
             />
           </div>
-          <button type="submit" className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">Sign Up</button>
+          <button
+            type="submit"
+            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
+          >
+            Sign Up
+          </button>
         </form>
         <p className="mt-4 text-center text-gray-600">
           Already have an account?{' '}

@@ -1,10 +1,11 @@
+from typing import Optional
 from pydantic import BaseModel, EmailStr, Field
 
 class RegisterIn(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8)
-    name: str
-    role: str
+    name: Optional[str] = "Anonymous"
+    role: Optional[str] = "startup"
 
 class LoginIn(BaseModel):
     email: EmailStr

@@ -8,8 +8,8 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     email = Column(String, unique=True, nullable=False)
-    name = Column(String, nullable=False)
-    role = Column(String, nullable=False)
+    name = Column(String, nullable=True, default="Anonymous")
+    role = Column(String, nullable=True, default="startup")
     hashed_password = Column(String, nullable=True)
 
     founder_id = Column(Integer, ForeignKey("founders.id"), nullable=True)
