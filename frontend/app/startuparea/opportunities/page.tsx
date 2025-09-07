@@ -38,9 +38,16 @@ function frontToNews(body: { title: string; summary: string; date: string }) {
   };
 }
 
-function getAuthHeaders() {
-  const t = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-  return t ? { Authorization: `Bearer ${t}` } : {};
+function getAuthHeaders(): HeadersInit {
+  const h: Record<string, string> = {};
+  try {
+    if (typeof window !== "undefined") {
+      const t = localStorage.getItem("access_token");
+      if (t) h.Authorization = `Bearer ${t}`;
+    }
+  } catch {
+  }
+  return h;
 }
 
 export default function OpportunitiesPage() {
@@ -52,7 +59,7 @@ export default function OpportunitiesPage() {
   useEffect(() => {
     (async () => {
       try {
-        const headers = { ...getAuthHeaders() };
+        const headers = getAuthHeaders();
 
         const newsRes = await fetch(`${BASE}/news`, { headers });
         const newsJson = newsRes.ok ? await newsRes.json() : [];
@@ -74,7 +81,7 @@ export default function OpportunitiesPage() {
     })();
   }, []);
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const clean = {
       title: form.title.trim(),
@@ -112,7 +119,7 @@ export default function OpportunitiesPage() {
     try {
       const r = await fetch(url, {
         method: "DELETE",
-        headers: { ...getAuthHeaders() },
+        headers: getAuthHeaders(),
       });
       if (!r.ok) {
         const msg = await r.text();
@@ -131,20 +138,38 @@ export default function OpportunitiesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section
-        className="text-center py-16 text-gray-800"
-        style={{ background: "linear-gradient(to right, #c7d2fe, #E4BEF8, #F8CACF)" }}
-      >
+    <div
+      className="min-h-screen"
+      style={{
+        background: "linear-gradient(to right, #c7d2fe, #E4BEF8, #F8CACF)",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      <section className="text-center py-16 text-gray-800" style={{ background: "transparent" }}>
         <div className="container mx-auto px-6">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Opportunities</h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto mb-6">
             Calls for projects, fundings, contests & contacts.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="/startuparea/dashboard" className="inline-block bg-white text-purple-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition">Dashboard</a>
-            <a href="/startuparea/profile" className="inline-block bg-purple-600 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-purple-700 transition">My profile</a>
-            <a href="/startuparea/messaging" className="inline-block bg-pink-500 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-pink-600 transition">Instant Messaging</a>
+            <a
+              href="/startuparea/dashboard"
+              className="inline-block bg-purple-300 text-purple-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition"
+            >
+              Dashboard
+            </a>
+            <a
+              href="/startuparea/profile"
+              className="inline-block bg-purple-200 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-purple-700 transition"
+            >
+              My profile
+            </a>
+            <a
+              href="/startuparea/messaging"
+              className="inline-block bg-pink-200 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-pink-600 transition"
+            >
+              Instant Messaging
+            </a>
           </div>
         </div>
       </section>
@@ -159,15 +184,16 @@ export default function OpportunitiesPage() {
             className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
           />
           <button
-            onClick={() => setShowForm(!showForm)}
-            className="bg-purple-600 text-white font-semibold px-6 py-2 rounded-lg hover:bg-purple-700 transition sm:ml-3"
+            type="button"
+            onClick={() => setShowForm((v) => !v)}
+            className="!bg-purple-400 !text-white font-semibold px-6 py-2 rounded-lg hover:!bg-purple-500 transition sm:ml-3"
           >
             {showForm ? "Close" : "Add"}
           </button>
         </div>
 
         {showForm && (
-          <form onSubmit={handleSubmit} className="mb-8 bg-white rounded-xl shadow p-6 grid gap-4">
+          <form onSubmit={handleSubmit} className="mb-8 bg-pink-200 rounded-xl shadow p-6 grid gap-4">
             <div>
               <label className="block text-sm font-medium mb-1">Title</label>
               <input
@@ -203,13 +229,13 @@ export default function OpportunitiesPage() {
               <button
                 type="button"
                 onClick={() => setShowForm(false)}
-                className="bg-gray-100 text-gray-700 font-medium py-2 px-4 rounded-lg hover:bg-gray-200 transition"
+                className="!bg-purple-400 !text-white font-medium py-2 px-4 rounded-lg hover:!bg-purple-500 transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="bg-purple-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-purple-700 transition"
+                className="!bg-purple-400 !text-white font-semibold py-2 px-6 rounded-lg hover:!bg-purple-500 transition"
               >
                 Save
               </button>
