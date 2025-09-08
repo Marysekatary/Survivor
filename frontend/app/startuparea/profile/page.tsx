@@ -27,7 +27,7 @@ export default function ProfilePage() {
 
   const [formData, setFormData] = useState({ name: "", email: "", role: "" });
 
-  const BACKEND_URL = process.env.BACKEND_URL as string;
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
 
   function getToken() {
     return Cookies.get("token") || null;
@@ -42,7 +42,7 @@ export default function ProfilePage() {
           return;
         }
 
-        const res = await fetch(`${BACKEND_URL}/user/profile`, {
+        const res = await fetch(`${BACKEND_URL}/user/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {

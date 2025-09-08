@@ -12,56 +12,38 @@ export default function LoginPage() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError('');
-
+  
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         setError(err.detail || 'Email or password is incorrect');
         return;
       }
-
+  
       const data = await res.json();
       const token = data.access_token;
       if (!token) {
         setError('No token returned from server');
         return;
       }
-
+  
       Cookies.set('token', token, {
         expires: 7,
         sameSite: 'strict',
         secure: process.env.NODE_ENV === 'production',
       });
-
-      const meRes = await fetch('/api/auth/me', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (!meRes.ok) {
-        const err = await meRes.json().catch(() => ({}));
-        setError(err.detail || 'Failed to fetch profile');
-        return;
-      }
-
-      const me = await meRes.json();
-      const role = me.role || 'startup';
-
-      if (role === 'admin') router.push('/admin/dashboard');
-      else if (role === 'startup') router.push('/startup/dashboard');
-      else router.push('/');
-
-    } catch (err) {
-      console.error(err);
+  
+      router.push('/startuparea/profile');
+    } catch {
       setError('An error occurred while logging in');
     }
   }
-
+  
   return (
     <div
     className="min-h-screen flex items-center justify-center p-6"

@@ -1,6 +1,7 @@
 'use client';
 import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -17,14 +18,18 @@ export default function SignUpPage() {
       return;
     }
     try {
-      const response = await fetch('/api/auth/register', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, role }),
       });
 
       if (response.ok) {
-        router.push('/login');
+        const data = await response.json();
+
+        Cookies.set('token', data.access_token, { expires: 7 });
+
+        router.push('/startuparea/profile');
       } else {
         const data = await response.json();
         setError(data.detail || 'Error signing up');
@@ -37,9 +42,9 @@ export default function SignUpPage() {
 
   return (
     <div
-    className="min-h-screen flex items-center justify-center p-6"
-    style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
-  >
+      className="min-h-screen flex items-center justify-center p-6"
+      style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+    >
       <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
         <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign Up</h2>
         {error && <p className="text-red-500 text-center mb-4">{error}</p>}
@@ -90,7 +95,10 @@ export default function SignUpPage() {
           </div>
           <button
             type="submit"
-            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">Sign Up</button>
+            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
+          >
+            Sign Up
+          </button>
         </form>
         <p className="mt-4 text-center text-gray-600">
           Already have an account?{' '}
