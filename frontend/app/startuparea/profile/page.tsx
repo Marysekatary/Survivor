@@ -131,7 +131,7 @@ export default function ProfilePage() {
     <div
       className="min-h-screen"
       style={{
-        background: "linear-gradient(to right, #c7d2fe, #E4BEF8, #F8CACF)",
+        background: "linear-gradient(to right, #c7d2fe, #F8CACF, #E4BEF8)",
         backgroundAttachment: "fixed",
       }}
     >

@@ -3,13 +3,7 @@
 import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 
-function Card({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function Card({ title, children,}: {title: string; children: React.ReactNode;}) {
   return (
     <div className="bg-purple-300 rounded-xl shadow p-6 hover:shadow-lg transition">
       <h3 className="mb-2 font-semibold text-xl">{title}</h3>
@@ -126,7 +120,7 @@ export default function DashboardPage() {
     <div
       className="min-h-screen"
       style={{
-        background: "linear-gradient(to right, #c7d2fe, #E4BEF8, #F8CACF)",
+        background: "linear-gradient(to right, #c7d2fe, #F8CACF, #E4BEF8)",
         backgroundAttachment: "fixed",
       }}
     >

@@ -114,7 +114,8 @@ export default function OpportunitiesPage() {
       kind === "news" ? `${BASE}/news/${Id}` :
       kind === "event" ? `${BASE}/events/${Id}` : "";
 
-    if (!url) return;
+    if (!url)
+      return;
 
     try {
       const r = await fetch(url, {
@@ -141,7 +142,7 @@ export default function OpportunitiesPage() {
     <div
       className="min-h-screen"
       style={{
-        background: "linear-gradient(to right, #c7d2fe, #E4BEF8, #F8CACF)",
+        background: "linear-gradient(to right, #c7d2fe, #F8CACF, #E4BEF8)",
         backgroundAttachment: "fixed",
       }}
     >
