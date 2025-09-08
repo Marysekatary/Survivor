@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "install": "^0.13.0",
     "js-cookie": "^3.0.5",
     "lucide-react": "^0.542.0"
   }

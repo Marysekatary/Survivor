@@ -7,6 +7,7 @@ export default function SignUpPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [role, setRole] = useState<'startup' | 'admin'>('startup');
   const [error, setError] = useState('');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -19,7 +20,7 @@ export default function SignUpPage() {
       const response = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, role }),
       });
 
       if (response.ok) {
@@ -40,6 +41,17 @@ export default function SignUpPage() {
         <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign Up</h2>
         {error && <p className="text-red-500 text-center mb-4">{error}</p>}
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-gray-700 mb-1">Register as</label>
+            <select
+              value={role}
+              onChange={(e) => setRole(e.target.value as 'startup' | 'admin')}
+              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+            >
+              <option value="startup">Startup</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
           <div>
             <label className="block text-gray-700 mb-1">Email</label>
             <input
@@ -75,10 +87,7 @@ export default function SignUpPage() {
           </div>
           <button
             type="submit"
-            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
-          >
-            Sign Up
-          </button>
+            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">Sign Up</button>
         </form>
         <p className="mt-4 text-center text-gray-600">
           Already have an account?{' '}
