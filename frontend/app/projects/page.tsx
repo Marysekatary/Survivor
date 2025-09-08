@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 export default function ProjectsPage() {
-  const [view, setView] = useState("startups"); // "startups" ou "projects"
+  const [view, setView] = useState("startups");
 
   const [startups] = useState([
     {
@@ -58,12 +58,10 @@ export default function ProjectsPage() {
     },
   ]);
 
-  // Palette fixe pour les cases
   const boxColors = ["bg-[#F49C9C]", "bg-[#F6AEAE]", "bg-[#F8CACF]"];
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header section */}
       <section
         className="text-center py-16 w-full"
         style={{
@@ -105,12 +103,10 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
-
-      {/* Section dynamique */}
       <section
         className="w-full flex-1 py-16"
         style={{
-          minHeight: "calc(100vh - 128px)", // pour que ça aille jusqu'en bas
+          minHeight: "calc(100vh - 128px)",
           background: view === "startups"
             ? "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)"
             : "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
@@ -162,7 +158,6 @@ export default function ProjectsPage() {
                   </div>
                 </div>
               ))}
-
             {view === "projects" &&
               projects.map((project, idx) => (
                 <div

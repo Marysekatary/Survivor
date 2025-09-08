@@ -36,28 +36,20 @@ function EventCarousel({ title, events, color, cardColor }) {
       className="relative rounded-xl p-6 shadow text-gray-800"
       style={{ background: color }}
     >
-      {/* Titre */}
       <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">{title}</h2>
-
-      {/* Flèche gauche */}
       <button
         onClick={prevSlide}
         className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-900"
       >
         <ChevronLeft size={32} />
       </button>
-
-      {/* Carte événement */}
       <div
         className="flex rounded-2xl p-6 shadow w-full"
         style={{ background: cardColor }}
       >
-        {/* Image placeholder */}
         <div className="w-24 h-24 bg-white/50 flex items-center justify-center mr-6 rounded">
           <span className="text-gray-700 text-sm">IMG</span>
         </div>
-
-        {/* Texte */}
         <div className="flex-1">
           <h3 className="text-lg font-semibold mb-2">{current.title}</h3>
           <p className="mb-3 text-gray-800">{current.description}</p>
@@ -66,8 +58,6 @@ function EventCarousel({ title, events, color, cardColor }) {
           </button>
         </div>
       </div>
-
-      {/* Flèche droite */}
       <button
         onClick={nextSlide}
         className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-900"
@@ -86,13 +76,10 @@ export default function EventsPage() {
         background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
       }}
     >
-      {/* Header */}
       <section className="text-center py-16 text-gray-800">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Event Calendar</h1>
         <p className="text-lg md:text-xl max-w-2xl mx-auto">intro calendar</p>
       </section>
-
-      {/* Caroussels */}
       <section className="py-16 container mx-auto px-6 space-y-12">
         <EventCarousel
           title="Conferences"
