@@ -7,7 +7,7 @@ export default function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="bg-white shadow-md px-6 py-4">
+    <nav className="bg-white shadow-md px-6 py-4" style={{background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)"}}>
       <div className="flex items-center justify-between">
         <Link href="/" className="text-2xl font-bold">
           JEB

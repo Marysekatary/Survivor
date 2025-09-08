@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50">
-      <section className="text-center py-16 text-gray-800" style={{ background: 'linear-gradient(to right, #c7d2fe, #E4BEF8, #F8CACF)' }}>
+      <section className="text-center py-16 text-gray-800" style={{ background: 'linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)' }}>
         <h1 className="text-4xl md:text-5xl font-bold mb-4">JEB Incubator</h1>
         <p className="text-lg md:text-xl max-w-2xl mx-auto mb-6">
           Uniting breakthrough ideas with global capital. We fast-track early-stage startups by providing funding, expertise, and an unparalleled international network.
