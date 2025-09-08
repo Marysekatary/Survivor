@@ -4,9 +4,11 @@ from backend.database import SessionLocal
 from backend.models import User
 from backend.schema import RegisterIn, LoginIn, UserOut
 from backend.auth_utils import hash_password, verify_password
-from backend.jwt_utils import create_access_token
+from fastapi.security import OAuth2PasswordBearer
+from backend.jwt_utils import create_access_token, decode_access_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
 def get_db():
     db = SessionLocal()
@@ -42,3 +44,20 @@ def login(payload: LoginIn, db: Session = Depends(get_db)):
 
     token = create_access_token({"sub": str(user.id), "email": user.email, "role": user.role})
     return {"access_token": token, "token_type": "bearer"}
+
+@router.get("/me", response_model=UserOut)
+def me(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
+    try:
+        payload = decode_access_token(token)
+    except Exception:
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
+
+    user_id = payload.get("sub")
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Invalid token payload")
+
+    user = db.query(User).get(int(user_id))
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    return user

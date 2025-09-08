@@ -9,37 +9,53 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setError('');
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
 
-      if (response.ok) {
-        const data = await response.json();
-
-        const token = data.access_token;
-        if (!token) {
-          setError('No token returned from server');
-          return;
-        }
-
-        Cookies.set('token', token, {
-          expires: 7, 
-          sameSite: 'strict',
-          secure: process.env.NODE_ENV === 'production',
-        });
-
-        router.push('/profile');
-      } else {
-        const errData = await response.json();
-        setError(errData.detail || 'Email or password is incorrect');
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setError(err.detail || 'Email or password is incorrect');
+        return;
       }
+
+      const data = await res.json();
+      const token = data.access_token;
+      if (!token) {
+        setError('No token returned from server');
+        return;
+      }
+
+      Cookies.set('token', token, {
+        expires: 7,
+        sameSite: 'strict',
+        secure: process.env.NODE_ENV === 'production',
+      });
+
+      const meRes = await fetch('/api/auth/me', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (!meRes.ok) {
+        const err = await meRes.json().catch(() => ({}));
+        setError(err.detail || 'Failed to fetch profile');
+        return;
+      }
+
+      const me = await meRes.json();
+      const role = me.role || 'startup';
+
+      if (role === 'admin') router.push('/admin/dashboard');
+      else if (role === 'startup') router.push('/startup/dashboard');
+      else router.push('/');
+
     } catch (err) {
       console.error(err);
       setError('An error occurred while logging in');
