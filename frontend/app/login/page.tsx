@@ -63,7 +63,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-300 via-pink-200 from-purple-200 p-6">
+    <div
+    className="min-h-screen flex items-center justify-center p-6"
+    style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+  >
       <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
         <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Log In</h2>
         {error && <p className="text-red-500 text-center mb-4">{error}</p>}
@@ -92,16 +95,11 @@ export default function LoginPage() {
           </div>
           <button
             type="submit"
-            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
-          >
-            Log In
-          </button>
+            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold">Log In</button>
         </form>
         <p className="mt-4 text-center text-gray-600">
           Don&apos;t have an account?{' '}
-          <a href="/signin" className="text-purple-600 font-medium hover:underline">
-            Sign Up
-          </a>
+          <a href="/signin" className="text-purple-600 font-medium hover:underline">Sign Up</a>
         </p>
       </div>
     </div>

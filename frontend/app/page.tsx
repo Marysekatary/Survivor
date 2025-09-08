@@ -15,7 +15,7 @@ export default function Home() {
           href="/about"
           className="inline-block bg-white text-purple-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition">Learn More</Link>
       </section>
-      <section className="py-16 container mx-auto px-6">
+      <section className="py-16 container mx-auto px-6" style={{ background: 'linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)' }}>
         <h2 className="text-3xl font-bold mb-8 text-center text-gray-800">Featured Projects</h2>
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
