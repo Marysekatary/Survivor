@@ -6,6 +6,7 @@ from backend.database import Base, engine, SessionLocal
 import backend.models as models
 from backend.api_fetching import fetch_api_async
 from backend.routes import auth
+from backend.routes import user
 from backend.ingest import (
     insert_users, insert_founders, insert_investors, insert_startups_and_founders,
     insert_news, insert_partners, insert_events
@@ -25,16 +26,12 @@ async def on_startup():
 
     db = SessionLocal()
     try:
-        # investors first
         if isinstance(datasets["investors"], list):
             insert_investors(db, datasets["investors"])
-        # then startups which also inserts founders
         if isinstance(datasets["startups"], list):
             insert_startups_and_founders(db, datasets["startups"])
-        # then users safe now because founders + investors exist
         if isinstance(datasets["users"], list):
             insert_users(db, datasets["users"])
-        # rest
         if isinstance(datasets["news"], list):
             insert_news(db, datasets["news"])
         if isinstance(datasets["partners"], list):
@@ -60,9 +57,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount endpoint under /api/.../*
 app.include_router(auth.router, prefix="/api")
-
+app.include_router(user.router, prefix="/api") 
 
 @app.get("/api/health")
 async def health():

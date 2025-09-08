@@ -42,7 +42,7 @@ export default function ProfilePage() {
           return;
         }
 
-        const res = await fetch(`${BACKEND_URL}/user/me`, {
+        const res = await fetch(`${BACKEND_URL}/api/user/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
@@ -75,7 +75,7 @@ export default function ProfilePage() {
         alert("No auth token. Please log in.");
         return;
       }
-      const res = await fetch(`${BACKEND_URL}/user/profile`, {
+      const res = await fetch(`${BACKEND_URL}/api/user/me`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
