@@ -1,5 +1,6 @@
 from typing import Optional
 from typing import List
+from datetime import date
 from pydantic import BaseModel, EmailStr, Field
 
 class RegisterIn(BaseModel):
@@ -34,6 +35,7 @@ class FounderOut(BaseModel):
 
     class Config:
         from_attributes = True
+
 class StartupOut(BaseModel):
     id: int
     name: Optional[str] = None
@@ -50,5 +52,32 @@ class StartupOut(BaseModel):
     sector: Optional[str] = None
     maturity: Optional[str] = None
     founders: List[FounderOut] = [] 
+    class Config:
+        from_attributes = True
+        
+class NewsOut(BaseModel):
+    id: int
+    title: str
+    description: str
+    news_date: date | None
+    location: str | None
+    category: str | None
+    startup_id: int | None
+
+    class Config:
+        from_attributes = True
+        
+from datetime import date
+from pydantic import BaseModel
+
+class EventOut(BaseModel):
+    id: int
+    name: str
+    date: date | None
+    location: str | None = None
+    description: str | None = None
+    event_type: str | None = None
+    target_audience: str | None = None
+
     class Config:
         from_attributes = True

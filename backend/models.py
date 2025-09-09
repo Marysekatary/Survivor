@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey, Text
+from sqlalchemy import Column, Integer, String, ForeignKey, Text, Boolean, DateTime, Date
 from sqlalchemy.orm import relationship
 from .database import Base
 
@@ -97,12 +97,12 @@ class Partner(Base):
 
 
 class Event(Base):
-    __tablename__ = "events"
+    __tablename__ = "event"
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, nullable=False)
-    dates = Column(String, nullable=True)
+    date = Column(DateTime, nullable=True)
     location = Column(String, nullable=True)
-    description = Column(Text, nullable=True)
+    description = Column(String, nullable=True)
     event_type = Column(String, nullable=True)
     target_audience = Column(String, nullable=True)
