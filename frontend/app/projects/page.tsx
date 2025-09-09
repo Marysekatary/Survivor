@@ -62,21 +62,23 @@ export default function ProjectsPage() {
           <div className="mt-8 flex justify-center gap-4">
             <button
               onClick={() => setView("startups")}
-              className={`px-6 py-2 rounded-full font-semibold transition ${
-                view === "startups"
-                  ? "bg-purple-600 text-white"
-                  : "bg-white text-gray-800 shadow hover:bg-gray-100"
+              className={`px-6 py-2 rounded-full font-semibold transition-colors duration-300 ${
+                view === "startups" ? "text-white" : "text-gray-800"
               }`}
+              style={{
+                backgroundColor: view === "startups" ? "#F6AEAE" : "#F8CACF",
+              }}
             >
               Startups
             </button>
             <button
               onClick={() => setView("projects")}
-              className={`px-6 py-2 rounded-full font-semibold transition ${
-                view === "projects"
-                  ? "bg-purple-600 text-white"
-                  : "bg-white text-gray-800 shadow hover:bg-gray-100"
+              className={`px-6 py-2 rounded-full font-semibold transition-colors duration-300 ${
+                view === "projects" ? "text-white" : "text-gray-800"
               }`}
+              style={{
+                backgroundColor: view === "projects" ? "#F6AEAE" : "#F8CACF",
+              }}
             >
               Projects
             </button>
@@ -89,6 +91,10 @@ export default function ProjectsPage() {
         style={{
           minHeight: "calc(100vh - 128px)",
           background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
+          background:
+            view === "startups"
+              ? "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)"
+              : "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
         }}
       >
         <div className="max-w-7xl mx-auto px-6">
@@ -159,6 +165,51 @@ export default function ProjectsPage() {
                 ))}
             </div>
           )}
+                  <div className="flex gap-2 mt-4">
+                    <Link
+                      href={startup.website}
+                      target="_blank"
+                      className="bg-[#F6AEAE]flex-1 text-center px-4 py-2  text-gray-800 rounded-full shadow hover:bg-gray-100 transition"
+                    >
+                      Website
+                    </Link>
+                    <Link
+                      href={startup.social}
+                      target="_blank"
+                      className="flex-1 text-center px-4 py-2 bg-white/50 text-gray-100 rounded-full shadow hover:bg-white/70 transition"
+                    >
+                      Social
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            {view === "projects" &&
+              projects.map((project, idx) => (
+                <div
+                  key={project.id}
+                  className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${boxColors[idx]} text-white flex flex-col justify-between`}
+                >
+                  <h3 className="text-2xl font-bold mb-2">{project.name}</h3>
+                  <p className="mb-4">{project.description}</p>
+                  <p className="text-sm mb-2">
+                    <strong>Owners:</strong> {project.owners.join(", ")}
+                  </p>
+                  <p className="text-sm mb-2">
+                    <strong>Status:</strong>{" "}
+                    <span className="bg-white/30 px-2 py-1 rounded-full">
+                      {project.status}
+                    </span>
+                  </p>
+                  <Link
+                    href={project.link}
+                    target="_blank"
+                    className="inline-block mt-4 text-center px-4 py-2 bg-white text-gray-800 rounded-full shadow hover:bg-gray-100 transition"
+                  >
+                    View Project
+                  </Link>
+                </div>
+              ))}
+          </div>
         </div>
       </section>
     </div>
