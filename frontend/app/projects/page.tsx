@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
@@ -14,10 +14,41 @@ type Startup = {
   social_media_url: string | null;
 };
 
+type Project = {
+  id: number;
+  name: string;
+  description: string;
+  owners: string[];
+  status: string;
+  link: string;
+};
+
 export default function ProjectsPage() {
   const [view, setView] = useState("startups");
+
+  // Startups dynamiques (fetch API)
   const [startups, setStartups] = useState<Startup[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // Projets statiques
+  const [projects] = useState<Project[]>([
+    {
+      id: 1,
+      name: "AI Research Platform",
+      description: "A platform to accelerate AI experiments.",
+      owners: ["TechNova"],
+      status: "Ongoing",
+      link: "https://technova.com/ai-project",
+    },
+    {
+      id: 2,
+      name: "Urban Solar Initiative",
+      description: "Install solar panels on city buildings.",
+      owners: ["GreenSpark"],
+      status: "Planning",
+      link: "https://greenspark.com/solar-project",
+    },
+  ]);
 
   const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
 
@@ -91,19 +122,17 @@ export default function ProjectsPage() {
         style={{
           minHeight: "calc(100vh - 128px)",
           background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
-          background:
-            view === "startups"
-              ? "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)"
-              : "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
         }}
       >
         <div className="max-w-7xl mx-auto px-6">
-          {loading ? (
-            <p className="text-center text-gray-600">Loading startups...</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {view === "startups" &&
-                startups.map((startup, idx) => (
+          {view === "startups" ? (
+            loading ? (
+              <p className="text-center text-gray-600">Loading startups...</p>
+            ) : startups.length === 0 ? (
+              <p className="text-center text-gray-600">No startups found.</p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {startups.map((startup, idx) => (
                   <div
                     key={startup.id}
                     className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${
@@ -163,31 +192,16 @@ export default function ProjectsPage() {
                     </div>
                   </div>
                 ))}
-            </div>
-          )}
-                  <div className="flex gap-2 mt-4">
-                    <Link
-                      href={startup.website}
-                      target="_blank"
-                      className="bg-[#F6AEAE]flex-1 text-center px-4 py-2  text-gray-800 rounded-full shadow hover:bg-gray-100 transition"
-                    >
-                      Website
-                    </Link>
-                    <Link
-                      href={startup.social}
-                      target="_blank"
-                      className="flex-1 text-center px-4 py-2 bg-white/50 text-gray-100 rounded-full shadow hover:bg-white/70 transition"
-                    >
-                      Social
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            {view === "projects" &&
-              projects.map((project, idx) => (
+              </div>
+            )
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {projects.map((project, idx) => (
                 <div
                   key={project.id}
-                  className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${boxColors[idx]} text-white flex flex-col justify-between`}
+                  className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${
+                    boxColors[idx % boxColors.length]
+                  } text-white flex flex-col justify-between`}
                 >
                   <h3 className="text-2xl font-bold mb-2">{project.name}</h3>
                   <p className="mb-4">{project.description}</p>
@@ -209,7 +223,8 @@ export default function ProjectsPage() {
                   </Link>
                 </div>
               ))}
-          </div>
+            </div>
+          )}
         </div>
       </section>
     </div>
