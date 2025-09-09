@@ -1,4 +1,5 @@
 "use client";
+import Footer from "@/app/footer/page";
 
 export default function ProfilePage() {
   return (
@@ -43,6 +44,7 @@ export default function ProfilePage() {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }
