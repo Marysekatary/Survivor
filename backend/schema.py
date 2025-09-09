@@ -11,6 +11,10 @@ class LoginIn(BaseModel):
     email: EmailStr
     password: str
 
+class UserUpdateIn(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+
 class UserOut(BaseModel):
     id: int
     email: EmailStr
