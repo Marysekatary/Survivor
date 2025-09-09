@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState, useEffect } from "react";
 
 type News = {
@@ -14,6 +13,7 @@ type News = {
 
 export default function NewsPage() {
   const [news, setNews] = useState<News[]>([]);
+  const [expanded, setExpanded] = useState<{ [key: number]: boolean }>({});
   const [loading, setLoading] = useState(true);
 
   const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
@@ -35,6 +35,10 @@ export default function NewsPage() {
     }
     fetchNews();
   }, [BACKEND_URL]);
+
+  const toggleExpand = (id: number) => {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const boxColors = ["bg-[#F49C9C]", "bg-[#F6AEAE]", "bg-[#F8CACF]"];
 
@@ -66,35 +70,55 @@ export default function NewsPage() {
             <p className="text-center text-gray-600">Loading news...</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {news.map((article, idx) => (
-                <div
-                  key={article.id}
-                  className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${
-                    boxColors[idx % boxColors.length]
-                  } text-white flex flex-col justify-between`}
-                >
-                  <div>
-                    <h3 className="text-2xl font-bold mb-2">{article.title}</h3>
-                    <p className="mb-4">{article.description}</p>
-                    <p className="text-sm mb-2">
-                      <strong>Date:</strong>{" "}
-                      <span className="bg-white/30 px-2 py-1 rounded-full">
-                        {article.news_date || "—"}
-                      </span>
-                    </p>
-                    {article.location && (
-                      <p className="text-sm mb-2">
-                        <strong>Location:</strong> {article.location}
+              {news.map((article, idx) => {
+                const isExpanded = expanded[article.id] || false;
+                const shortText =
+                  article.description.length > 200
+                    ? article.description.slice(0, 200) + "..."
+                    : article.description;
+
+                return (
+                  <div
+                    key={article.id}
+                    className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${
+                      boxColors[idx % boxColors.length]
+                    } text-white flex flex-col justify-between`}
+                  >
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2">
+                        {article.title}
+                      </h3>
+                      <p className="mb-4">
+                        {isExpanded ? article.description : shortText}{" "}
+                        {article.description.length > 200 && (
+                          <span
+                            onClick={() => toggleExpand(article.id)}
+                            className="text-sm underline text-white hover:text-gray-200 transition bg-transparent border-none p-0 inline"
+                          >
+                            {isExpanded ? "Less" : "More"}
+                          </span>
+                        )}
                       </p>
-                    )}
-                    {article.category && (
-                      <p className="text-sm mb-2">
-                        <strong>Category:</strong> {article.category}
+                      <p className="text-sm mt-4">
+                        <strong>Date:</strong>{" "}
+                        <span className="bg-white/30 px-2 py-1 rounded-full">
+                          {article.news_date || "—"}
+                        </span>
                       </p>
-                    )}
+                      {article.location && (
+                        <p className="text-sm">
+                          <strong>Location:</strong> {article.location}
+                        </p>
+                      )}
+                      {article.category && (
+                        <p className="text-sm">
+                          <strong>Category:</strong> {article.category}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

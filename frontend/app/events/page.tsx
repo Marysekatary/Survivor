@@ -42,12 +42,11 @@ export default function EventsPage() {
         }
         const data: Event[] = await res.json();
 
-        // transformer pour react-big-calendar
         const mapped = data.map((e) => ({
           id: e.id,
           title: e.name,
           start: new Date(e.date),
-          end: new Date(e.date), // même jour
+          end: new Date(e.date),
           allDay: true,
           resource: e,
         }));
