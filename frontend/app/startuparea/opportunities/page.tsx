@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Footer from "@/app/footer/page";
 
 type Opportunity = {
   id: string;
@@ -278,6 +279,7 @@ export default function OpportunitiesPage() {
           ))}
         </div>
       </section>
+      <Footer />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import Footer from "@/app/footer/page";
+
 export default function MessagingPage() {
   return (
     <div
@@ -37,6 +39,7 @@ export default function MessagingPage() {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }

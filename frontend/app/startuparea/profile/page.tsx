@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
+import Footer from "@/app/footer/page";
 
 type UserProfile = {
   id: number | string | null;
@@ -289,6 +290,7 @@ export default function ProfilePage() {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }
