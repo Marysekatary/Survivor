@@ -1,6 +1,6 @@
 from typing import Optional
 from typing import List
-from datetime import date
+from datetime import date, datetime
 from pydantic import BaseModel, EmailStr, Field
 
 class RegisterIn(BaseModel):
@@ -67,8 +67,33 @@ class NewsOut(BaseModel):
     class Config:
         from_attributes = True
         
-from datetime import date
-from pydantic import BaseModel
+class NewsBase(BaseModel):
+    title: str
+    description: str
+    category: Optional[str] = None
+    location: Optional[str] = None
+    news_date: Optional[str] = None
+    startup_id: Optional[int] = None
+
+
+class NewsCreate(NewsBase):
+    pass
+
+
+class NewsUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    category: Optional[str] = None
+    location: Optional[str] = None
+    news_date: Optional[str] = None
+    startup_id: Optional[int] = None
+
+
+class NewsOut(NewsBase):
+    id: int
+
+    class Config:
+        from_attributes = True
 
 class EventOut(BaseModel):
     id: int
@@ -81,3 +106,20 @@ class EventOut(BaseModel):
 
     class Config:
         from_attributes = True
+    
+class EventBase(BaseModel):
+    name: str
+    description: Optional[str] = None
+    location: Optional[str] = None
+    event_type: Optional[str] = None
+    target_audience: Optional[str] = None
+    date: Optional[datetime] = None
+
+class EventCreate(EventBase):
+    pass
+
+class EventOut(EventBase):
+    id: int
+
+    class Config:
+        from_attributes = True 
