@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@fontsource/montserrat": "^5.2.7",
     "@heroui/navbar": "^2.2.23",
     "@heroui/system": "^2.4.21",
     "@heroui/theme": "^2.4.21",

@@ -18,7 +18,7 @@ export default function NavigationBar() {
           <li><Link href="/events">Events</Link></li>
           <li><Link href="/news">News</Link></li>
           <li><Link href="/about">About</Link></li>
-          <li><Link href="/search">Advanced Search</Link></li>
+          <li><Link href="/investor">Investor</Link></li>
         </ul>
         <div className="hidden sm:flex gap-3">
           <Link href="/login">
@@ -51,8 +51,8 @@ export default function NavigationBar() {
           <Link href="/about">
             <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">About</button>
           </Link>
-          <Link href="/search">
-            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">Advanced Search</button>
+          <Link href="/investor">
+            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">Investor</button>
           </Link>
           <Link href="/login">
             <button className="w-full px-3 py-2 rounded-md border border-gray-300 hover:bg-gray-100">Log in</button>

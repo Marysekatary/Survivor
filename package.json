@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@fontsource/montserrat": "^5.2.7",
     "install": "^0.13.0",
     "js-cookie": "^3.0.5",
     "lucide": "^0.542.0",
