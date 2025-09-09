@@ -9,7 +9,7 @@ from backend.schema import UserUpdateIn, UserOut
 from backend.jwt_utils import decode_access_token
 
 router = APIRouter(prefix="/user", tags=["user"])
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
 def get_db():
