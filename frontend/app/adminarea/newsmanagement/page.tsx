@@ -1,6 +1,8 @@
 "use client";
 
-export default function ProfilePage() {
+import Footer from "@/app/footer/page";
+
+export default function NewsManagementPage() {
   return (
     <div
       className="min-h-screen"
@@ -43,6 +45,7 @@ export default function ProfilePage() {
           </div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }

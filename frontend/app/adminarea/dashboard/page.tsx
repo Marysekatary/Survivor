@@ -67,11 +67,10 @@ export default function GlobalDashboardPage() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [newTodo, setNewTodo] = useState("");
 
-  // --- Fake key stats (à afficher dans la card) ---
   const [keyStats] = useState({
     startups: 128,
     project_views: 5342,
-    engagement: 27, // %
+    engagement: 27,
   });
 
   const BACKEND_URL = process.env.BACKEND_URL as string;
