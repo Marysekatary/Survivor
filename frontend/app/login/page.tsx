@@ -51,9 +51,9 @@ export default function LoginPage() {
       if (meRes.ok) {
         const user = await meRes.json();
         if (user.role === "startup") {
-          router.push("/startuparea/profile");
+          window.location.href = "/startuparea/profile";
         } else if (user.role === "admin") {
-          router.push("/adminarea/dashboard");
+          window.location.href = "/adminarea/dashboard";
         } else {
           router.push("/");
         }
