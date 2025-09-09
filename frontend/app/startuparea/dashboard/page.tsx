@@ -60,7 +60,7 @@ export default function DashboardPage() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [newTodo, setNewTodo] = useState("");
 
-  const BACKEND_URL = process.env.BACKEND_URL as string;
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
 
   function getToken() {
     return Cookies.get("token") || null;
@@ -76,7 +76,7 @@ export default function DashboardPage() {
         }
         const headers = { Authorization: `Bearer ${token}` };
 
-        const startupRes = await fetch(`${BACKEND_URL}/startup/profile`, { headers });
+        const startupRes = await fetch(`${BACKEND_URL}/api/startup/profile`, { headers });
         if (!startupRes.ok) {
           const msg = await startupRes.text();
           alert(`Failed to load startup profile (${startupRes.status}): ${msg}`);

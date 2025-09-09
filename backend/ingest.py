@@ -5,15 +5,19 @@ from backend import models
 
 
 def _filter_to_model_columns(model, row: dict) -> dict:
-    """Keep only keys that are actual model columns."""
+    """Keep only keys that are actual model columns and clean values."""
     valid_keys = {c.name for c in model.__table__.columns}
-    return {k: v for k, v in row.items() if k in valid_keys}
+    cleaned = {}
+    for k, v in row.items():
+        if k in valid_keys:
+            if isinstance(v, (dict, list)):
+                cleaned[k] = str(v)
+            else:
+                cleaned[k] = v
+    return cleaned
 
 def bulk_insert_if_not_exists(model, db: Session, data: List[Dict[str, Any]]):
-    """
-    Bulk insert rows using ON CONFLICT DO NOTHING.
-    Skips rows if their `id` already exists.
-    """
+
     if not data:
         return
 
@@ -28,7 +32,6 @@ def insert_startups_and_founders(db: Session, startups: List[Dict[str, Any]]):
     if not startups:
         return
 
-    # insert startups
     startup_rows = [_filter_to_model_columns(models.Startup, s) for s in startups]
     bulk_insert_if_not_exists(models.Startup, db, startup_rows)
 
