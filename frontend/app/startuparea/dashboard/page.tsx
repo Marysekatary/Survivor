@@ -73,7 +73,7 @@ export default function DashboardPage() {
     engagement: 27,
   });
 
-  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
+  const BACKEND_URL = process.env.BACKEND_URL as string;
 
   function getToken() {
     return Cookies.get("token") || null;
