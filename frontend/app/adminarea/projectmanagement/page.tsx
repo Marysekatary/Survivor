@@ -2,11 +2,14 @@
 
 export default function ProfilePage() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <section 
-        className="text-center py-16 text-gray-800" 
-        style={{ background: 'linear-gradient(to right, #c7d2fe, #F8CACF, #E4BEF8)' }}
-      >
+    <div
+      className="min-h-screen"
+      style={{
+        background: "linear-gradient(to right, #c7d2fe, #F8CACF, #E4BEF8)",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      <section className="text-center py-16 text-gray-800" style={{ background: "transparent" }}>
         <div className="container mx-auto px-6">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Project Management</h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto mb-6">
