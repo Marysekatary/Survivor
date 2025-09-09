@@ -1,105 +1,87 @@
-'use client';
+"use client";
 
-import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Calendar, dateFnsLocalizer, Event as CalendarEvent } from "react-big-calendar";
+import { format, parse, startOfWeek, getDay } from "date-fns";
+import "react-big-calendar/lib/css/react-big-calendar.css";
 
-const eventData = {
-  conferences: [
-    { id: 1, title: "Tech Conference 2025", description: "A major tech conference with top speakers." },
-    { id: 2, title: "Startup Growth", description: "Conference on how to grow your startup." },
-  ],
-  pitch: [
-    { id: 1, title: "Pitch Day #1", description: "Startups pitch in front of investors." },
-    { id: 2, title: "Demo Night", description: "Pitch your MVP to the community." },
-  ],
-  workshops: [
-    { id: 1, title: "React Workshop", description: "Hands-on session to learn React basics." },
-    { id: 2, title: "Fundraising 101", description: "How to raise your first round." },
-  ],
+type Event = {
+  id: number;
+  name: string;
+  date: string; // from backend
+  location?: string;
+  description?: string;
+  event_type?: string;
+  target_audience?: string;
 };
 
-function EventCarousel({ title, events, color, cardColor }) {
-  const [index, setIndex] = useState(0);
+const locales = {
+  "en-US": require("date-fns/locale/en-US"),
+};
 
-  const prevSlide = () => {
-    setIndex((prev) => (prev === 0 ? events.length - 1 : prev - 1));
-  };
-
-  const nextSlide = () => {
-    setIndex((prev) => (prev === events.length - 1 ? 0 : prev + 1));
-  };
-
-  const current = events[index];
-
-  return (
-    <div
-      className="relative rounded-xl p-6 shadow text-gray-800"
-      style={{ background: color }}
-    >
-      <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">{title}</h2>
-      <button
-        onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-900"
-      >
-        <ChevronLeft size={32} />
-      </button>
-      <div
-        className="flex rounded-2xl p-6 shadow w-full"
-        style={{ background: cardColor }}
-      >
-        <div className="w-24 h-24 bg-white/50 flex items-center justify-center mr-6 rounded">
-          <span className="text-gray-700 text-sm">IMG</span>
-        </div>
-        <div className="flex-1">
-          <h3 className="text-lg font-semibold mb-2">{current.title}</h3>
-          <p className="mb-3 text-gray-800">{current.description}</p>
-          <button className="px-4 py-2 text-sm bg-purple-600 text-white rounded-full shadow hover:bg-purple-700 transition">
-            Learn More
-          </button>
-        </div>
-      </div>
-      <button
-        onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-700 hover:text-gray-900"
-      >
-        <ChevronRight size={32} />
-      </button>
-    </div>
-  );
-}
+const localizer = dateFnsLocalizer({
+  format,
+  parse,
+  startOfWeek: () => startOfWeek(new Date(), { weekStartsOn: 1 }),
+  getDay,
+  locales,
+});
 
 export default function EventsPage() {
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
+
+  useEffect(() => {
+    async function fetchEvents() {
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/events`);
+        if (!res.ok) {
+          throw new Error("Failed to load events");
+        }
+        const data: Event[] = await res.json();
+
+        // transformer pour react-big-calendar
+        const mapped = data.map((e) => ({
+          id: e.id,
+          title: e.name,
+          start: new Date(e.date),
+          end: new Date(e.date), // même jour
+          allDay: true,
+          resource: e,
+        }));
+
+        setEvents(mapped);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchEvents();
+  }, [BACKEND_URL]);
+
   return (
     <div
-      className="min-h-screen"
+      className="min-h-screen p-6"
       style={{
         background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
       }}
     >
-      <section className="text-center py-16 text-gray-800">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">Event Calendar</h1>
-        <p className="text-lg md:text-xl max-w-2xl mx-auto">intro calendar</p>
-      </section>
-      <section className="py-16 container mx-auto px-6 space-y-12">
-        <EventCarousel
-          title="Conferences"
-          events={eventData.conferences}
-          color="#F49C9C"
-          cardColor="#F9B2B2"
+      <h1 className="text-4xl font-bold text-center mb-6">Event Calendar</h1>
+
+      {loading ? (
+        <p className="text-center">Loading events...</p>
+      ) : (
+        <Calendar
+          localizer={localizer}
+          events={events}
+          startAccessor="start"
+          endAccessor="end"
+          style={{ height: 600 }}
         />
-        <EventCarousel
-          title="Pitch Sessions"
-          events={eventData.pitch}
-          color="#F6AEAE"
-          cardColor="#F9C4C4"
-        />
-        <EventCarousel
-          title="Workshops"
-          events={eventData.workshops}
-          color="#F8CACF"
-          cardColor="#FADADF"
-        />
-      </section>
+      )}
     </div>
   );
 }

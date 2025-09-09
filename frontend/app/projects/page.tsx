@@ -26,11 +26,9 @@ type Project = {
 export default function ProjectsPage() {
   const [view, setView] = useState("startups");
 
-  // Startups dynamiques (fetch API)
   const [startups, setStartups] = useState<Startup[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Projets statiques
   const [projects] = useState<Project[]>([
     {
       id: 1,
