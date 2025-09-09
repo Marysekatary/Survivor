@@ -5,7 +5,13 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50">
+        <div
+      className="min-h-screen"
+      style={{
+        background: 'linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)',
+        backgroundAttachment: "fixed",
+      }}
+    >
       <section className="text-center py-16 text-gray-800" style={{ background: 'linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)' }}>
         <h1 className="text-4xl md:text-5xl font-bold mb-4">JEB Incubator</h1>
         <p className="text-lg md:text-xl max-w-2xl mx-auto mb-6">
@@ -15,7 +21,7 @@ export default function Home() {
           href="/about"
           className="inline-block bg-white text-purple-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition">Learn More</Link>
       </section>
-      <section className="py-16 container mx-auto px-6" style={{ background: 'linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)' }}>
+      <section className="py-16 container mx-auto px-6" style={{ background: 'linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)', backgroundAttachment: "fixed",}}>
         <h2 className="text-3xl font-bold mb-8 text-center text-gray-800">Featured Projects</h2>
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
