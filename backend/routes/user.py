@@ -69,7 +69,6 @@ def update_my_profile(
                 status_code=status.HTTP_409_CONFLICT,
                 detail="Email already in use",
             )
-
     if payload.name is not None:
         user.name = payload.name.strip() or user.name
     if payload.email is not None:
