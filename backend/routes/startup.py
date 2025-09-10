@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
 from backend import models
-from typing import List
 from backend.schema import StartupOut
+from backend.auth_utils import get_current_user
 
 router = APIRouter(prefix="/startups", tags=["startups"])
 
@@ -14,6 +14,20 @@ def get_db():
     finally:
         db.close()
 
-@router.get("/", response_model=List[StartupOut])
+@router.get("/", response_model=list[StartupOut])
 def get_startups(db: Session = Depends(get_db)):
     return db.query(models.Startup).all()
+
+@router.get("/me", response_model=StartupOut)
+def get_my_startup(
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    if not current_user.founder_id:
+        raise HTTPException(status_code=404, detail="This user is not a founder")
+
+    founder = db.query(models.Founder).filter(models.Founder.id == current_user.founder_id).first()
+    if not founder or not founder.startup:
+        raise HTTPException(status_code=404, detail="No startup linked to this user")
+
+    return founder.startup

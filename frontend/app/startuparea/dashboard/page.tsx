@@ -19,6 +19,8 @@ function Card({
   );
 }
 
+type Founder = { id: number; name: string };
+
 type Startup = {
   id: number | string | null;
   name: string;
@@ -34,7 +36,7 @@ type Startup = {
   needs: string;
   sector: string;
   maturity: string;
-  founders: string;
+  founders: Founder[];
 };
 
 type Stats = {
@@ -61,7 +63,7 @@ export default function DashboardPage() {
     needs: "",
     sector: "",
     maturity: "",
-    founders: "",
+    founders: [],
   });
 
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -73,7 +75,7 @@ export default function DashboardPage() {
     engagement: 27,
   });
 
-  const BACKEND_URL = process.env.BACKEND_URL as string;
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
 
   function getToken() {
     return Cookies.get("token") || null;
@@ -89,7 +91,7 @@ export default function DashboardPage() {
         }
         const headers = { Authorization: `Bearer ${token}` };
 
-        const startupRes = await fetch(`${BACKEND_URL}/api/startup/profile`, { headers });
+        const startupRes = await fetch(`${BACKEND_URL}/api/startups/me`, { headers });
         if (!startupRes.ok) {
           const msg = await startupRes.text();
           alert(`Failed to load startup profile (${startupRes.status}): ${msg}`);
@@ -202,19 +204,19 @@ export default function DashboardPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="rounded-lg bg-white/70 p-4 text-center">
                   <div className="text-3xl font-extrabold text-gray-900">
-                    {keyStats.startups.toLocaleString()}
+                    {keyStats.startups.toLocaleString("en-US")}
                   </div>
                   <div className="text-sm text-gray-700">Startups</div>
                 </div>
                 <div className="rounded-lg bg-white/70 p-4 text-center">
                   <div className="text-3xl font-extrabold text-gray-900">
-                    {keyStats.project_views.toLocaleString()}
+                    {keyStats.project_views.toLocaleString("en-US")}
                   </div>
                   <div className="text-sm text-gray-700">Project views (7d)</div>
                 </div>
                 <div className="rounded-lg bg-white/70 p-4 text-center">
                   <div className="text-3xl font-extrabold text-gray-900">
-                    {keyStats.engagement}%
+                    {keyStats.engagement.toLocaleString("en-US")}
                   </div>
                   <div className="text-sm text-gray-700">Engagement rate</div>
                 </div>
@@ -286,7 +288,7 @@ export default function DashboardPage() {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Founders</span>
-                <span className={startup.founders ? "text-green-600" : "text-gray-400"}></span>
+                <span className={startup.founders.length > 0 ? "text-green-600" : "text-gray-400"}></span>
               </div>
               <div className="pt-3 border-t">
                 <a
@@ -330,7 +332,11 @@ export default function DashboardPage() {
               </div>
               <div>
                 <span className="text-gray-500 text-sm">Founders:</span>
-                <p className="font-medium text-sm">{startup.founders || "—"}</p>
+                <p className="font-medium text-sm">
+                  {startup.founders.length > 0
+                    ? startup.founders.map((f) => f.name).join(", ")
+                    : "—"}
+                </p>
               </div>
             </div>
           </Card>

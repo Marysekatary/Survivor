@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
 from backend import models, schema
+from backend.database import get_db
+
 
 router = APIRouter(prefix="/news", tags=["news"])
 
