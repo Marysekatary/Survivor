@@ -31,3 +31,13 @@ def get_my_startup(
         raise HTTPException(status_code=404, detail="No startup linked to this user")
 
     return founder.startup
+
+@router.delete("/{startup_id}")
+def delete_startup(startup_id: int, db: Session = Depends(get_db)):
+    startup = db.query(models.Startup).filter(models.Startup.id == startup_id).first()
+    if not startup:
+        raise HTTPException(status_code=404, detail="Startup not found")
+
+    db.delete(startup)
+    db.commit()
+    return {"message": "Startup deleted successfully"}

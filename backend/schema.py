@@ -51,9 +51,12 @@ class StartupOut(BaseModel):
     needs: Optional[str] = None
     sector: Optional[str] = None
     maturity: Optional[str] = None
-    founders: List[FounderOut] = [] 
+    founders: List[FounderOut] = []
+    projects: List["ProjectOut"] = []
+
     class Config:
         from_attributes = True
+        
         
 class NewsOut(BaseModel):
     id: int
@@ -129,6 +132,29 @@ class AdminStatsOut(BaseModel):
     users_count: int
     news_count: int
     events_count: int
+
+    class Config:
+        from_attributes = True
+
+class ProjectBase(BaseModel):
+    name: str
+    description: Optional[str] = None
+    status: Optional[str] = None
+    link: Optional[str] = None
+    startup_id: int
+
+class ProjectCreate(ProjectBase):
+    pass
+
+class ProjectUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    status: Optional[str] = None
+    link: Optional[str] = None
+    startup_id: Optional[int] = None
+
+class ProjectOut(ProjectBase):
+    id: int
 
     class Config:
         from_attributes = True

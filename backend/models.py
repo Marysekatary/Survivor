@@ -66,6 +66,7 @@ class Startup(Base):
 
     founders = relationship("Founder", back_populates="startup")
     news = relationship("News", back_populates="startup")
+    projects = relationship("Project", back_populates="startup")
 
 
 class News(Base):
@@ -106,3 +107,15 @@ class Event(Base):
     description = Column(String, nullable=True)
     event_type = Column(String, nullable=True)
     target_audience = Column(String, nullable=True)
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    description = Column(Text, nullable=True)
+    status = Column(String, nullable=True)
+    link = Column(String, nullable=True)
+
+    startup_id = Column(Integer, ForeignKey("startups.id"), nullable=False)
+    startup = relationship("Startup", back_populates="projects")

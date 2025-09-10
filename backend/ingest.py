@@ -28,20 +28,47 @@ def bulk_insert_if_not_exists(model, db: Session, data: List[Dict[str, Any]]):
     db.commit()
 
 def insert_startups_and_founders(db: Session, startups: List[Dict[str, Any]]):
-    """Insert startups and their nested founders."""
+    """Insert startups and their nested founders safely."""
     if not startups:
         return
 
-    startup_rows = [_filter_to_model_columns(models.Startup, s) for s in startups]
+    startup_rows = []
+    for s in startups:
+        row = _filter_to_model_columns(models.Startup, s)
+
+        if not row.get("name"):
+            continue
+
+        for key in ["legal_status", "address", "email", "phone", 
+                    "description", "website_url", "social_media_url",
+                    "project_status", "needs", "sector", "maturity"]:
+            if key not in row or row[key] is None:
+                row[key] = ""
+
+        startup_rows.append(row)
+
     bulk_insert_if_not_exists(models.Startup, db, startup_rows)
 
-    # collect founders
     all_founders = []
     for s in startups:
         for f in s.get("founders", []):
             row = _filter_to_model_columns(models.Founder, f)
-            row["startup_id"] = s["id"]  # FK link
+            if not row.get("name"):
+                continue
+            row["startup_id"] = s["id"]
             all_founders.append(row)
+
+    bulk_insert_if_not_exists(models.Founder, db, all_founders)
+
+    bulk_insert_if_not_exists(models.Startup, db, startup_rows)
+
+    all_founders = []
+    for s in startups:
+        for f in s.get("founders", []):
+            row = _filter_to_model_columns(models.Founder, f)
+            row["startup_id"] = s["id"]
+            all_founders.append(row)
+
     bulk_insert_if_not_exists(models.Founder, db, all_founders)
 
 
@@ -53,8 +80,27 @@ def insert_founders(db: Session, founders: List[Dict[str, Any]]):
     cleaned = [_filter_to_model_columns(models.Founder, f) for f in founders]
     bulk_insert_if_not_exists(models.Founder, db, cleaned)
 
-def insert_investors(db: Session, investors: List[Dict[str, Any]]):
-    cleaned = [_filter_to_model_columns(models.Investor, i) for i in investors]
+def insert_investors(db: Session, investors_data: List[Dict[str, Any]]):
+    cleaned = []
+    for inv in investors_data:
+        if not inv.get("name"):
+            continue
+
+        row = {
+            "id": inv.get("id"),
+            "name": inv.get("name"),
+            "legal_status": inv.get("legal_status", None),
+            "address": inv.get("address", None),
+            "email": inv.get("email", f"investor{inv.get('id')}@example.com"),
+            "phone": inv.get("phone", None),
+            "created_at": inv.get("created_at", None),
+            "description": inv.get("description", None),
+            "investor_type": inv.get("investor_type", None),
+            "investment_focus": inv.get("investment_focus", None),
+        }
+
+        cleaned.append(row)
+
     bulk_insert_if_not_exists(models.Investor, db, cleaned)
 
 def insert_news(db: Session, news: List[Dict[str, Any]]):

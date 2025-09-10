@@ -1,227 +1,312 @@
-'use client';
+"use client";
 
-import Link from "next/link";
 import { useState, useEffect } from "react";
+
+type Founder = {
+  id: number;
+  name: string;
+};
 
 type Startup = {
   id: number;
   name: string | null;
   description: string | null;
-  founders: { id: number; name: string }[];
+  founders: Founder[];
   project_status: string | null;
   needs: string | null;
   website_url: string | null;
-  social_media_url: string | null;
 };
 
 type Project = {
   id: number;
   name: string;
   description: string;
-  owners: string[];
   status: string;
-  link: string;
+  link: string | null;
+  startup_id: number;
 };
 
 export default function ProjectsPage() {
-  const [view, setView] = useState("startups");
-
+  const [view, setView] = useState<"startups" | "projects">("startups");
   const [startups, setStartups] = useState<Startup[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [projects] = useState<Project[]>([
-    {
-      id: 1,
-      name: "AI Research Platform",
-      description: "A platform to accelerate AI experiments.",
-      owners: ["TechNova"],
-      status: "Ongoing",
-      link: "https://technova.com/ai-project",
-    },
-    {
-      id: 2,
-      name: "Urban Solar Initiative",
-      description: "Install solar panels on city buildings.",
-      owners: ["GreenSpark"],
-      status: "Planning",
-      link: "https://greenspark.com/solar-project",
-    },
-  ]);
+  const [startupForm, setStartupForm] = useState({ name: "", description: "", website_url: "" });
+  const [projectForm, setProjectForm] = useState({ name: "", description: "", status: "", link: "" });
+
+  const [searchTerm, setSearchTerm] = useState("");
 
   const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
 
   useEffect(() => {
-    async function fetchStartups() {
+    async function fetchData() {
       try {
-        const res = await fetch(`${BACKEND_URL}/api/startups`);
-        if (!res.ok) {
-          throw new Error("Failed to load startups");
-        }
-        const data = await res.json();
-        setStartups(data);
+        const [resStartups, resProjects] = await Promise.all([
+          fetch(`${BACKEND_URL}/api/startups/`),
+          fetch(`${BACKEND_URL}/api/projects/`),
+        ]);
+        if (resStartups.ok) setStartups(await resStartups.json());
+        if (resProjects.ok) setProjects(await resProjects.json());
       } catch (err) {
-        console.error(err);
+        console.error("Error fetching data:", err);
       } finally {
         setLoading(false);
       }
     }
-    fetchStartups();
+    fetchData();
   }, [BACKEND_URL]);
+
+  async function deleteStartup(id: number) {
+    const res = await fetch(`${BACKEND_URL}/api/startups/${id}`, { method: "DELETE" });
+    if (res.ok) setStartups((prev) => prev.filter((s) => s.id !== id));
+  }
+  async function deleteProject(id: number) {
+    const res = await fetch(`${BACKEND_URL}/api/projects/${id}`, { method: "DELETE" });
+    if (res.ok) setProjects((prev) => prev.filter((p) => p.id !== id));
+  }
+
+  async function handleSubmitStartup(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await fetch(`${BACKEND_URL}/api/startups/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(startupForm),
+    });
+    if (res.ok) {
+      const newStartup = await res.json();
+      setStartups((prev) => [...prev, newStartup]);
+      setStartupForm({ name: "", description: "", website_url: "" });
+    }
+  }
+
+  async function handleSubmitProject(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await fetch(`${BACKEND_URL}/api/projects/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...projectForm, startup_id: 1 }),
+    });
+    if (res.ok) {
+      const newProject = await res.json();
+      setProjects((prev) => [...prev, newProject]);
+      setProjectForm({ name: "", description: "", status: "", link: "" });
+    }
+  }
+
+  const filteredStartups = startups.filter(
+    (s) =>
+      s.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      s.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      s.founders.some((f) => f.name.toLowerCase().includes(searchTerm.toLowerCase()))
+  );
+
+  const filteredProjects = projects.filter(
+    (p) =>
+      p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (p.status && p.status.toLowerCase().includes(searchTerm.toLowerCase()))
+  );
 
   const boxColors = ["bg-[#F49C9C]", "bg-[#F6AEAE]", "bg-[#F8CACF]"];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       <section
-        className="text-center py-16 w-full"
-        style={{
-          background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
-        }}
+        className="text-center py-16"
+        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-4 tracking-wide text-gray-800">
-            {view === "startups" ? "Startups Catalog" : "Projects Catalog"}
-          </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto text-gray-800">
-            {view === "startups"
-              ? "Browse our curated list of startups with vibrant profiles"
-              : "Discover ongoing and completed projects from our startups"}
-          </p>
+        <h1 className="text-5xl font-extrabold mb-4 text-gray-800">
+          {view === "startups" ? "Startups Catalog" : "Projects Catalog"}
+        </h1>
+        <p className="text-lg text-gray-800">
+          {view === "startups"
+            ? "Browse our curated list of startups"
+            : "Discover ongoing and completed projects"}
+        </p>
 
-          <div className="mt-8 flex justify-center gap-4">
-            <button
-              onClick={() => setView("startups")}
-              className={`px-6 py-2 rounded-full font-semibold transition-colors duration-300 ${
-                view === "startups" ? "text-white" : "text-gray-800"
-              }`}
-              style={{
-                backgroundColor: view === "startups" ? "#F6AEAE" : "#F8CACF",
-              }}
-            >
-              Startups
-            </button>
-            <button
-              onClick={() => setView("projects")}
-              className={`px-6 py-2 rounded-full font-semibold transition-colors duration-300 ${
-                view === "projects" ? "text-white" : "text-gray-800"
-              }`}
-              style={{
-                backgroundColor: view === "projects" ? "#F6AEAE" : "#F8CACF",
-              }}
-            >
-              Projects
-            </button>
-          </div>
+        <div className="mt-6 flex justify-center gap-4">
+          <span
+            onClick={() => setView("startups")}
+            className={`cursor-pointer px-6 py-2 rounded-full font-semibold ${
+              view === "startups" ? "bg-[#F6AEAE] text-white" : "bg-transparent text-gray-800"
+            }`}
+          >
+            Startups
+          </span>
+          <span
+            onClick={() => setView("projects")}
+            className={`cursor-pointer px-6 py-2 rounded-full font-semibold ${
+              view === "projects" ? "bg-[#F6AEAE] text-white" : "bg-transparent text-gray-800"
+            }`}
+          >
+            Projects
+          </span>
+        </div>
+
+        <div className="mt-6 max-w-md mx-auto">
+          <input
+            type="text"
+            placeholder={`Search ${view}...`}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full px-4 py-2 rounded-lg bg-transparent border shadow-lg focus:ring focus:ring-purple-300 placeholder-gray-600"
+          />
         </div>
       </section>
 
       <section
-        className="w-full flex-1 py-16"
-        style={{
-          minHeight: "calc(100vh - 128px)",
-          background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
-        }}
+        className="py-16"
+        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
       >
-        <div className="max-w-7xl mx-auto px-6">
-          {view === "startups" ? (
-            loading ? (
-              <p className="text-center text-gray-600">Loading startups...</p>
-            ) : startups.length === 0 ? (
+        <div className="max-w-6xl mx-auto px-6">
+          {loading ? (
+            <p className="text-center text-gray-600">Loading...</p>
+          ) : view === "startups" ? (
+            filteredStartups.length === 0 ? (
               <p className="text-center text-gray-600">No startups found.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {startups.map((startup, idx) => (
+                {filteredStartups.map((s, idx) => (
                   <div
-                    key={startup.id}
-                    className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${
-                      boxColors[idx % boxColors.length]
-                    } text-white flex flex-col justify-between`}
+                    key={s.id}
+                    className={`rounded-2xl p-6 shadow-xl ${boxColors[idx % boxColors.length]} text-white`}
                   >
-                    <h3 className="text-2xl font-bold mb-2">
-                      {startup.name || "Unnamed startup"}
-                    </h3>
-                    <p className="mb-4">
-                      {startup.description || "No description"}
-                    </p>
-                    <p className="text-sm mb-2">
+                    <h3 className="text-2xl font-bold">{s.name}</h3>
+                    <p>{s.description}</p>
+                    <p className="text-sm mt-2">
                       <strong>Founders:</strong>{" "}
-                      {startup.founders.length > 0
-                        ? startup.founders.map((f) => f.name).join(", ")
-                        : "—"}
+                      {s.founders.length > 0 ? s.founders.map((f) => f.name).join(", ") : "—"}
                     </p>
-                    <p className="text-sm mb-2">
+                    <p className="text-sm mt-1">
                       <strong>Status:</strong>{" "}
                       <span className="bg-white/30 px-2 py-1 rounded-full">
-                        {startup.project_status || "Unknown"}
+                        {s.project_status || "Unknown"}
                       </span>
                     </p>
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {startup.needs
-                        ?.split(",")
-                        .map((need, i) => (
-                          <span
-                            key={i}
-                            className="bg-white/30 px-2 py-1 rounded-full text-xs"
-                          >
-                            {need.trim()}
-                          </span>
-                        ))}
-                    </div>
+                    {s.website_url && (
+                      <span className="text-sm block mt-2">🌐 Website</span>
+                    )}
+                    <span className="text-sm block">📱 Social</span>
 
-                    <div className="flex gap-2 mt-4">
-                      {startup.website_url && (
-                        <Link
-                          href={startup.website_url}
-                          target="_blank"
-                          className="flex-1 text-center px-4 py-2 bg-white text-gray-800 rounded-full shadow hover:bg-gray-100 transition"
-                        >
-                          Website
-                        </Link>
-                      )}
-                      {startup.social_media_url && (
-                        <Link
-                          href={startup.social_media_url}
-                          target="_blank"
-                          className="flex-1 text-center px-4 py-2 bg-white/50 text-gray-100 rounded-full shadow hover:bg-white/70 transition"
-                        >
-                          Social
-                        </Link>
-                      )}
-                    </div>
+                    <button
+                      onClick={() => deleteStartup(s.id)}
+                      className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
+                    >
+                       Delete
+                    </button>
                   </div>
                 ))}
               </div>
             )
+          ) : filteredProjects.length === 0 ? (
+            <p className="text-center text-gray-600">No projects found.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {projects.map((project, idx) => (
+              {filteredProjects.map((p, idx) => (
                 <div
-                  key={project.id}
-                  className={`relative rounded-2xl p-6 shadow-xl transform transition hover:scale-105 hover:shadow-2xl ${
-                    boxColors[idx % boxColors.length]
-                  } text-white flex flex-col justify-between`}
+                  key={p.id}
+                  className={`rounded-2xl p-6 shadow-xl ${boxColors[idx % boxColors.length]} text-white`}
                 >
-                  <h3 className="text-2xl font-bold mb-2">{project.name}</h3>
-                  <p className="mb-4">{project.description}</p>
-                  <p className="text-sm mb-2">
-                    <strong>Owners:</strong> {project.owners.join(", ")}
-                  </p>
-                  <p className="text-sm mb-2">
+                  <h3 className="text-2xl font-bold">{p.name}</h3>
+                  <p>{p.description}</p>
+                  <p className="text-sm mt-2">
                     <strong>Status:</strong>{" "}
-                    <span className="bg-white/30 px-2 py-1 rounded-full">
-                      {project.status}
-                    </span>
+                    <span className="bg-white/30 px-2 py-1 rounded-full">{p.status}</span>
                   </p>
-                  <Link
-                    href={project.link}
-                    target="_blank"
-                    className="inline-block mt-4 text-center px-4 py-2 bg-white text-gray-800 rounded-full shadow hover:bg-gray-100 transition"
+                  {p.link && <span className="text-sm block mt-2">🔗 Project Link</span>}
+
+                  <button
+                    onClick={() => deleteProject(p.id)}
+                    className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
                   >
-                    View Project
-                  </Link>
+                     Delete
+                  </button>
                 </div>
               ))}
             </div>
+          )}
+        </div>
+      </section>
+
+      <section
+        className="py-16"
+        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+      >
+        <div className="max-w-3xl mx-auto px-6 space-y-12">
+          {view === "startups" ? (
+            <form
+              onSubmit={handleSubmitStartup}
+              className="space-y-4 bg-[#F6AEAE]/80 backdrop-blur-md rounded-2xl shadow-lg p-8"
+            >
+              <h2 className="text-2xl font-bold text-gray-800">➕ Create Startup</h2>
+              <input
+                type="text"
+                placeholder="Name"
+                value={startupForm.name}
+                onChange={(e) => setStartupForm({ ...startupForm, name: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <textarea
+                placeholder="Description"
+                value={startupForm.description}
+                onChange={(e) => setStartupForm({ ...startupForm, description: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <input
+                type="text"
+                placeholder="Website URL"
+                value={startupForm.website_url}
+                onChange={(e) => setStartupForm({ ...startupForm, website_url: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <button
+                type="submit"
+                className="w-full py-2 rounded-full bg-purple-500 text-white font-semibold hover:bg-purple-600 transition"
+              >
+                Create Startup
+              </button>
+            </form>
+          ) : (
+            <form
+              onSubmit={handleSubmitProject}
+              className="space-y-4 bg-[#F49C9C]/80 backdrop-blur-md rounded-2xl shadow-lg p-8"
+            >
+              <h2 className="text-2xl font-bold text-gray-800">➕ Create Project</h2>
+              <input
+                type="text"
+                placeholder="Name"
+                value={projectForm.name}
+                onChange={(e) => setProjectForm({ ...projectForm, name: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <textarea
+                placeholder="Description"
+                value={projectForm.description}
+                onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <input
+                type="text"
+                placeholder="Status"
+                value={projectForm.status}
+                onChange={(e) => setProjectForm({ ...projectForm, status: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <input
+                type="text"
+                placeholder="Link"
+                value={projectForm.link}
+                onChange={(e) => setProjectForm({ ...projectForm, link: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border focus:ring"
+              />
+              <button
+                type="submit"
+                className="w-full py-2 rounded-full bg-purple-500 text-white font-semibold hover:bg-purple-600 transition"
+              >
+                Create Project
+              </button>
+            </form>
           )}
         </div>
       </section>
