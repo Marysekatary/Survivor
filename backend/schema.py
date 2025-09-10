@@ -123,3 +123,12 @@ class EventOut(EventBase):
 
     class Config:
         from_attributes = True 
+        
+class AdminStatsOut(BaseModel):
+    startups_count: int
+    users_count: int
+    news_count: int
+    events_count: int
+
+    class Config:
+        from_attributes = True

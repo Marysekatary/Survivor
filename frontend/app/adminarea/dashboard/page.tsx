@@ -19,61 +19,17 @@ function Card({
   );
 }
 
-type Startup = {
-  id: number | string | null;
-  name: string;
-  legal_status: string;
-  address: string;
-  email: string;
-  phone: string;
-  created_at: string;
-  description: string;
-  website_url: string;
-  social_media_url: string;
-  project_status: string;
-  needs: string;
-  sector: string;
-  maturity: string;
-  founders: string;
+type AdminStats = {
+  startups_count: number;
+  users_count: number;
+  news_count: number;
+  events_count: number;
 };
-
-type Stats = {
-  views_7d: number;
-  news_contacts: number;
-  last_update: string | null;
-};
-
-type Todo = { id: number; text: string; completed: boolean };
 
 export default function GlobalDashboardPage() {
-  const [startup, setStartup] = useState<Startup>({
-    id: null,
-    name: "",
-    legal_status: "",
-    address: "",
-    email: "",
-    phone: "",
-    created_at: "",
-    description: "",
-    website_url: "",
-    social_media_url: "",
-    project_status: "",
-    needs: "",
-    sector: "",
-    maturity: "",
-    founders: "",
-  });
+  const [stats, setStats] = useState<AdminStats | null>(null);
 
-  const [todos, setTodos] = useState<Todo[]>([]);
-  const [newTodo, setNewTodo] = useState("");
-
-  const [keyStats] = useState({
-    startups: 128,
-    project_views: 5342,
-    engagement: 27,
-  });
-
-  const BACKEND_URL = process.env.BACKEND_URL as string;
+  const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL as string;
 
   function getToken() {
     return Cookies.get("token") || null;
@@ -89,45 +45,19 @@ export default function GlobalDashboardPage() {
         }
         const headers = { Authorization: `Bearer ${token}` };
 
-        const startupRes = await fetch(`${BACKEND_URL}/startup/profile`, { headers });
-        if (!startupRes.ok) {
-          const msg = await startupRes.text();
-          alert(`Failed to load startup profile (${startupRes.status}): ${msg}`);
+        const res = await fetch(`${BACKEND_URL}/api/admin/stats`, { headers });
+        if (!res.ok) {
+          const msg = await res.text();
+          alert(`Failed to load admin stats (${res.status}): ${msg}`);
           return;
         }
-        const startupData = await startupRes.json();
-        setStartup(startupData);
+        const data = await res.json();
+        setStats(data);
       } catch {
         alert("Backend unreachable. Please try again later.");
       }
     })();
   }, [BACKEND_URL]);
-
-  function addTodo() {
-    if (!newTodo.trim()) return;
-    setTodos((t) => [...t, { id: Date.now(), text: newTodo.trim(), completed: false }]);
-    setNewTodo("");
-  }
-  function toggleTodo(id: number) {
-    setTodos((t) => t.map((x) => (x.id === id ? { ...x, completed: !x.completed } : x)));
-  }
-  function deleteTodo(id: number) {
-    setTodos((t) => t.filter((x) => x.id !== id));
-  }
-
-  function getProjectStatusColor(status: string) {
-    switch (status) {
-      case "active":
-        return "bg-purple-200 text-green-800";
-      case "funding":
-        return "bg-purple-300 text-blue-800";
-      case "development":
-        return "bg-pink-200 text-yellow-800";
-      case "paused":
-      default:
-        return "bg-pink-300 text-gray-800";
-    }
-  }
 
   return (
     <div
@@ -139,123 +69,26 @@ export default function GlobalDashboardPage() {
     >
       <section className="text-center py-16 text-gray-800" style={{ background: "transparent" }}>
         <div className="container mx-auto px-6">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Global Dashboard</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Admin Dashboard</h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto mb-6">
-            <span>KPIs and recent actions...</span>
+            <span>Overview of startups, users, news and events</span>
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <a
-              href="/startuparea/profile"
-              className="inline-block bg-purple-300 text-purple-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition"
-            >
-              My profile
-            </a>
-            <a
-              href="/startuparea/opportunities"
-              className="inline-block bg-purple-200 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-purple-700 transition"
-            >
-              Opportunities
-            </a>
-            <a
-              href="/startuparea/messaging"
-              className="inline-block bg-pink-200 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-pink-600 transition"
-            >
-              Instant Messaging
-            </a>
-          </div>
         </div>
       </section>
 
       <section className="py-16 container mx-auto px-6">
-        <div className="mb-8 bg-purple-200 rounded-xl shadow p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900">{startup.name || "Unnamed startup"}</h2>
-              <p className="text-gray-600">{startup.sector || "No sector"}</p>
-            </div>
-            <span className={`px-3 py-1 rounded-full text-sm font-medium ${getProjectStatusColor(startup.project_status)}`}>
-              {startup.project_status || "—"}
-            </span>
-          </div>
-
-          {startup.description && <p className="text-gray-700 mb-4">{startup.description}</p>}
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <div>
-              <span className="text-gray-500">Created at:</span>
-              <span className="ml-2 font-medium">{startup.created_at || "—"}</span>
-            </div>
-            <div>
-              <span className="text-gray-500">Legal Status:</span>
-              <span className="ml-2 font-medium">{startup.legal_status || "—"}</span>
-            </div>
-            <div>
-              <span className="text-gray-500">Maturity:</span>
-              <span className="ml-2 font-medium">{startup.maturity || "—"}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="sm:col-span-2 lg:col-span-3">
-            <Card title="Key Statistics">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-lg bg-white/70 p-4 text-center">
-                  <div className="text-3xl font-extrabold text-gray-900">
-                    {keyStats.startups.toLocaleString()}
-                  </div>
-                  <div className="text-sm text-gray-700">Startups</div>
-                </div>
-                <div className="rounded-lg bg-white/70 p-4 text-center">
-                  <div className="text-3xl font-extrabold text-gray-900">
-                    {keyStats.project_views.toLocaleString()}
-                  </div>
-                  <div className="text-sm text-gray-700">Project views (7d)</div>
-                </div>
-                <div className="rounded-lg bg-white/70 p-4 text-center">
-                  <div className="text-3xl font-extrabold text-gray-900">
-                    {keyStats.engagement}%
-                  </div>
-                  <div className="text-sm text-gray-700">Engagement rate</div>
-                </div>
-              </div>
-            </Card>
-          </div>
-          <Card title="Contact & Legal">
-            <div className="space-y-2 text-sm">
-              <div>
-                <span className="text-gray-500">Email:</span>
-                <p className="font-medium">{startup.email || "—"}</p>
-              </div>
-              <div>
-                <span className="text-gray-500">Phone:</span>
-                <p className="font-medium">{startup.phone || "—"}</p>
-              </div>
-              <div>
-                <span className="text-gray-500">Address:</span>
-                <p className="font-medium">{startup.address || "—"}</p>
-              </div>
-              <div>
-                <span className="text-gray-500">Legal Status:</span>
-                <p className="font-medium">{startup.legal_status || "—"}</p>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card title="Startups">
+            <p className="text-3xl font-bold">{stats ? stats.startups_count : "…"}</p>
           </Card>
-          <Card title="Project">
-            <div className="space-y-3">
-              <div>
-                <span className="text-gray-500 text-sm">Sector:</span>
-                <p className="font-medium">{startup.sector || "—"}</p>
-              </div>
-              <div>
-                <span className="text-gray-500 text-sm">Needs:</span>
-                <p className="font-medium text-sm">{startup.needs || "—"}</p>
-              </div>
-              <div>
-                <span className="text-gray-500 text-sm">Founders:</span>
-                <p className="font-medium text-sm">{startup.founders || "—"}</p>
-              </div>
-            </div>
+          <Card title="Users">
+            <p className="text-3xl font-bold">{stats ? stats.users_count : "…"}</p>
+          </Card>
+          <Card title="News">
+            <p className="text-3xl font-bold">{stats ? stats.news_count : "…"}</p>
+          </Card>
+          <Card title="Events">
+            <p className="text-3xl font-bold">{stats ? stats.events_count : "…"}</p>
           </Card>
         </div>
       </section>
