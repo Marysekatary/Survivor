@@ -16,7 +16,7 @@ export default function AboutNews() {
             About
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto text-gray-800">
-            Stay updated with the latest startup news and announcements.
+            Discover JEB Incubator, a dynamic startup accelerator dedicated to nurturing innovative ideas and empowering entrepreneurs to transform their visions into successful businesses.
           </p>
         </div>
       </section>
@@ -31,17 +31,12 @@ export default function AboutNews() {
             className="rounded-3xl p-12 shadow-2xl bg-[#F6AEAE] text-white"
             style={{ minHeight: "auto" }}
           >
-            <h2 className="text-5xl font-extrabold mb-6">About TechNova</h2>
+            <h2 className="text-5xl font-extrabold mb-6">About JEB Incubator</h2>
             <p className="text-xl leading-relaxed max-w-3xl">
-              TechNova is a pioneering startup dedicated to advancing the fields of
-              artificial intelligence and robotics. Our mission is to revolutionize
-              the way technology interacts with the world, providing innovative
-              solutions that empower industries and improve lives.
+              JEB Incubator is committed to fostering the next generation of innovative startups by providing mentorship, resources, and strategic support. Our mission is to create an environment where ideas thrive and entrepreneurs succeed.
             </p>
             <p className="mt-6 text-lg max-w-3xl">
-              Founded by a passionate team of engineers and entrepreneurs, TechNova
-              continually pushes the boundaries of innovation, backed by record
-              funding and strong community support.
+              With a network of industry experts, investors, and partners, JEB Incubator helps startups accelerate their growth, refine their business models, and scale effectively in competitive markets.
             </p>
           </div>
         </div>
@@ -106,7 +101,7 @@ export default function AboutNews() {
             </button>
           </form>
           <div className="mt-10 text-center text-gray-700">
-            <p>Email: contact@technova.com</p>
+            <p>Email: contact@jebincubator.com</p>
             <p>Phone: +33 1 23 45 67 89</p>
             <p>Address: 123 Startup Lane, Paris, France</p>
           </div>
