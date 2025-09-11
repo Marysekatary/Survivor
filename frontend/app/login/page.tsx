@@ -36,11 +36,13 @@ export default function LoginPage() {
         setError("No token returned from server");
         return;
       }
+
       Cookies.set("token", token, {
         expires: 7,
         sameSite: "strict",
         secure: process.env.NODE_ENV === "production",
       });
+
       const meRes = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/me`,
         {
@@ -50,6 +52,7 @@ export default function LoginPage() {
 
       if (meRes.ok) {
         const user = await meRes.json();
+        localStorage.setItem("role", user.role); // ✅ Sauvegarde du rôle
         if (user.role === "startup") {
           window.location.href = "/startuparea/profile";
         } else if (user.role === "admin") {
@@ -96,7 +99,6 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              placeholder=""
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
             />
           </div>

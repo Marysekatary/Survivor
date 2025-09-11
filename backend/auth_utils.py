@@ -6,7 +6,6 @@ from backend.database import SessionLocal
 from backend import models
 import os
 
-# Password hashing utils
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str) -> str:
@@ -15,7 +14,6 @@ def hash_password(password: str) -> str:
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
-# JWT utils
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
 
 JWT_SECRET = os.getenv("JWT_SECRET", "super-secret")
@@ -37,7 +35,6 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
             detail="Invalid token",
         )
 
-    # Fetch user from DB
     db = SessionLocal()
     user = db.query(models.User).filter(models.User.id == user_id).first()
     db.close()
@@ -48,4 +45,12 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
             detail="User not found",
         )
 
+    return user
+
+def require_admin(user: models.User = Depends(get_current_user)):
+    if user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only admins can perform this action"
+        )
     return user

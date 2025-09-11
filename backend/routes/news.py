@@ -14,12 +14,10 @@ def get_db():
     finally:
         db.close()
 
-# ✅ READ all
 @router.get("/", response_model=list[schema.NewsOut])
 def list_news(db: Session = Depends(get_db)):
     return db.query(models.News).all()
 
-# ✅ CREATE
 @router.post("/", response_model=schema.NewsOut)
 def create_news(news: schema.NewsCreate, db: Session = Depends(get_db)):
     db_news = models.News(**news.dict())

@@ -1,8 +1,10 @@
+# backend/routes/project.py
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
 from backend import models, schema
 from typing import List
+from backend.auth_utils import get_current_user
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
@@ -50,7 +52,14 @@ def update_project(project_id: int, updated: schema.ProjectUpdate, db: Session =
     return project
 
 @router.delete("/{project_id}")
-def delete_project(project_id: int, db: Session = Depends(get_db)):
+def delete_project(
+    project_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Not authorized")
+
     project = db.query(models.Project).filter(models.Project.id == project_id).first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")

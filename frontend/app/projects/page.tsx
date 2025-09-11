@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
 
 type Founder = {
   id: number;
@@ -31,6 +33,7 @@ export default function ProjectsPage() {
   const [startups, setStartups] = useState<Startup[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const [role, setRole] = useState<string | null>(null);
 
   const [startupForm, setStartupForm] = useState({ name: "", description: "", website_url: "" });
   const [projectForm, setProjectForm] = useState({ name: "", description: "", status: "", link: "" });
@@ -55,6 +58,10 @@ export default function ProjectsPage() {
       }
     }
     fetchData();
+
+    // récupérer le rôle depuis localStorage
+    const storedRole = localStorage.getItem("role");
+    setRole(storedRole);
   }, [BACKEND_URL]);
 
   async function deleteStartup(id: number) {
@@ -94,6 +101,40 @@ export default function ProjectsPage() {
     }
   }
 
+  function exportCSV() {
+    const data = view === "startups" ? startups : projects;
+    if (data.length === 0) return;
+    const rows = data.map((item: any) => ({
+      id: item.id,
+      name: item.name,
+      description: item.description,
+      ...(view === "startups"
+        ? { founders: item.founders.map((f: any) => f.name).join(", ") }
+        : { status: item.status }),
+    }));
+    const csv = [
+      Object.keys(rows[0] || {}).join(","),
+      ...rows.map((row) => Object.values(row).join(",")),
+    ].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${view}.csv`;
+    link.click();
+  }
+
+  async function exportPDF() {
+    const input = document.getElementById("export-section");
+    if (!input) return;
+    const canvas = await html2canvas(input, { scale: 2 });
+    const imgData = canvas.toDataURL("image/png");
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+    pdf.save(`${view}.pdf`);
+  }
+
   const filteredStartups = startups.filter(
     (s) =>
       s.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -112,6 +153,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen">
+      {/* Header */}
       <section
         className="text-center py-16"
         style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
@@ -119,12 +161,6 @@ export default function ProjectsPage() {
         <h1 className="text-5xl font-extrabold mb-4 text-gray-800">
           {view === "startups" ? "Startups Catalog" : "Projects Catalog"}
         </h1>
-        <p className="text-lg text-gray-800">
-          {view === "startups"
-            ? "Browse our curated list of startups"
-            : "Discover ongoing and completed projects"}
-        </p>
-
         <div className="mt-6 flex justify-center gap-4">
           <span
             onClick={() => setView("startups")}
@@ -143,7 +179,6 @@ export default function ProjectsPage() {
             Projects
           </span>
         </div>
-
         <div className="mt-6 max-w-md mx-auto">
           <input
             type="text"
@@ -155,7 +190,9 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      {/* Liste */}
       <section
+        id="export-section"
         className="py-16"
         style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
       >
@@ -184,17 +221,17 @@ export default function ProjectsPage() {
                         {s.project_status || "Unknown"}
                       </span>
                     </p>
-                    {s.website_url && (
-                      <span className="text-sm block mt-2">🌐 Website</span>
-                    )}
+                    {s.website_url && <span className="text-sm block mt-2">🌐 Website</span>}
                     <span className="text-sm block">📱 Social</span>
 
-                    <button
-                      onClick={() => deleteStartup(s.id)}
-                      className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
-                    >
-                       Delete
-                    </button>
+                    {role === "admin" && (
+                      <button
+                        onClick={() => deleteStartup(s.id)}
+                        className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
+                      >
+                        Delete
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -216,12 +253,14 @@ export default function ProjectsPage() {
                   </p>
                   {p.link && <span className="text-sm block mt-2">🔗 Project Link</span>}
 
-                  <button
-                    onClick={() => deleteProject(p.id)}
-                    className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
-                  >
-                     Delete
-                  </button>
+                  {role === "admin" && (
+                    <button
+                      onClick={() => deleteProject(p.id)}
+                      className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
+                    >
+                      Delete
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
@@ -229,6 +268,28 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      {/* Export */}
+      <section
+        className="py-16 text-center"
+        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+      >
+        <div className="flex justify-center gap-4">
+          <button
+            onClick={exportCSV}
+            className="px-6 py-2 bg-purple-500 text-white rounded-full hover:bg-purple-600 transition"
+          >
+            Export CSV
+          </button>
+          <button
+            onClick={exportPDF}
+            className="px-6 py-2 bg-purple-500 text-white rounded-full hover:bg-purple-600 transition"
+          >
+            Export PDF
+          </button>
+        </div>
+      </section>
+
+      {/* Formulaires */}
       <section
         className="py-16"
         style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}

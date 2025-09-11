@@ -1,3 +1,4 @@
+# backend/routes/startup.py
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
@@ -33,7 +34,14 @@ def get_my_startup(
     return founder.startup
 
 @router.delete("/{startup_id}")
-def delete_startup(startup_id: int, db: Session = Depends(get_db)):
+def delete_startup(
+    startup_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
+):
+    if current_user.role != "admin": 
+        raise HTTPException(status_code=403, detail="Not authorized")
+
     startup = db.query(models.Startup).filter(models.Startup.id == startup_id).first()
     if not startup:
         raise HTTPException(status_code=404, detail="Startup not found")

@@ -44,6 +44,7 @@ export default function SignUpPage() {
 
         if (meRes.ok) {
           const user = await meRes.json();
+          localStorage.setItem("role", user.role); // ✅ Sauvegarde du rôle
           if (user.role === "startup") {
             router.push("/startuparea/profile");
           } else if (user.role === "admin") {
@@ -106,7 +107,6 @@ export default function SignUpPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              placeholder=""
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
             />
           </div>
@@ -117,7 +117,6 @@ export default function SignUpPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              placeholder=""
               className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
             />
           </div>
