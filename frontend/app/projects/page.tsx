@@ -59,7 +59,6 @@ export default function ProjectsPage() {
     }
     fetchData();
 
-    // récupérer le rôle depuis localStorage
     const storedRole = localStorage.getItem("role");
     setRole(storedRole);
   }, [BACKEND_URL]);
@@ -153,7 +152,6 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Header */}
       <section
         className="text-center py-16"
         style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
@@ -190,7 +188,6 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Liste */}
       <section
         id="export-section"
         className="py-16"
@@ -268,7 +265,6 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Export */}
       <section
         className="py-16 text-center"
         style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
@@ -289,7 +285,6 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Formulaires */}
       <section
         className="py-16"
         style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
