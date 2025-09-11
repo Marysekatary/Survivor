@@ -78,7 +78,7 @@ export default function Home() {
         </div>
         <Link
           href="/events"
-          className="mt-6 inline-block bg-purple-400 text-white px-5 py-2 rounded-full hover:bg-purple-600 transition"
+          className="mt-6 inline-block bg-[#F8CACF] text-white px-5 py-2 rounded-full hover:bg-[#F49C9C] transition"
         >
           Explore All Events
         </Link>
