@@ -21,7 +21,7 @@ export default function NavigationBar() {
 
   return (
     <nav
-      className="bg-white shadow-md px-6 py-4"
+      className="shadow-md px-6 py-4"
       style={{
         background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
       }}
@@ -41,12 +41,22 @@ export default function NavigationBar() {
           {!isAuthenticated ? (
             <>
               <Link href="/login">
-                <button className="px-3 py-1 rounded-md border border-gray-300 hover:bg-gray-100">
+                <button
+                  className="px-4 py-2 rounded-full text-white font-semibold shadow hover:opacity-90 transition"
+                  style={{
+                    background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+                  }}
+                >
                   Log in
                 </button>
               </Link>
               <Link href="/signin">
-                <button className="px-3 py-1 rounded-md bg-gray-800 text-white hover:bg-gray-700">
+                <button
+                  className="px-4 py-2 rounded-full text-white font-semibold shadow hover:opacity-90 transition"
+                  style={{
+                    background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+                  }}
+                >
                   Sign in
                 </button>
               </Link>
@@ -54,7 +64,10 @@ export default function NavigationBar() {
           ) : (
             <button
               onClick={handleLogout}
-              className="px-3 py-1 rounded-md bg-red-600 text-white hover:bg-red-700"
+              className="px-4 py-2 rounded-full text-white font-semibold shadow hover:opacity-90 transition"
+              style={{
+                background: "linear-gradient(to right, #F8CACF, #F8CACF)",
+              }}
             >
               Log out
             </button>
@@ -64,34 +77,37 @@ export default function NavigationBar() {
           className="sm:hidden text-2xl"
           onClick={() => setIsOpen(!isOpen)}
         >
+          ☰
         </button>
       </div>
+
       {isOpen && (
         <div className="sm:hidden mt-4 flex flex-col gap-4 text-center">
-          <Link href="/home">
-            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">Home</button>
-          </Link>
-          <Link href="/projects">
-            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">Projects</button>
-          </Link>
-          <Link href="/events">
-            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">Events</button>
-          </Link>
-          <Link href="/news">
-            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">News</button>
-          </Link>
-          <Link href="/about">
-            <button className="w-full px-3 py-2 rounded-md hover:bg-gray-100">About</button>
-          </Link>
+          <Link href="/"><button className="w-full px-3 py-2">Home</button></Link>
+          <Link href="/projects"><button className="w-full px-3 py-2">Projects</button></Link>
+          <Link href="/events"><button className="w-full px-3 py-2">Events</button></Link>
+          <Link href="/news"><button className="w-full px-3 py-2">News</button></Link>
+          <Link href="/about"><button className="w-full px-3 py-2">About</button></Link>
+
           {!isAuthenticated ? (
             <>
               <Link href="/login">
-                <button className="w-full px-3 py-2 rounded-md border border-gray-300 hover:bg-gray-100">
+                <button
+                  className="w-full px-4 py-2 rounded-full text-white font-semibold shadow hover:opacity-90 transition"
+                  style={{
+                    background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+                  }}
+                >
                   Log in
                 </button>
               </Link>
               <Link href="/signin">
-                <button className="w-full px-3 py-2 rounded-md bg-gray-800 text-white hover:bg-gray-700">
+                <button
+                  className="w-full px-4 py-2 rounded-full text-white font-semibold shadow hover:opacity-90 transition"
+                  style={{
+                    background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+                  }}
+                >
                   Sign in
                 </button>
               </Link>
@@ -99,7 +115,10 @@ export default function NavigationBar() {
           ) : (
             <button
               onClick={handleLogout}
-              className="w-full px-3 py-2 rounded-md bg-red-600 text-white hover:bg-red-700"
+              className="w-full px-4 py-2 rounded-full text-white font-semibold shadow hover:opacity-90 transition"
+              style={{
+                background: "linear-gradient(to right, #f87171, #ef4444)",
+              }}
             >
               Log out
             </button>

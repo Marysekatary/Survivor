@@ -2,7 +2,7 @@
 
 export default function AboutNews() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen">
       <section
         className="text-center py-16 w-full"
         style={{
@@ -10,18 +10,19 @@ export default function AboutNews() {
         }}
       >
         <div className="max-w-7xl mx-auto px-6">
-          <h1
-            className="text-4xl md:text-5xl font-bold mb-4 text-gray-900"
-          >
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
             About
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto text-gray-800">
-            Discover JEB Incubator, a dynamic startup accelerator dedicated to nurturing innovative ideas and empowering entrepreneurs to transform their visions into successful businesses.
+            Discover JEB Incubator, a dynamic startup accelerator dedicated to
+            nurturing innovative ideas and empowering entrepreneurs to transform
+            their visions into successful businesses.
           </p>
         </div>
       </section>
+
       <section
-        className="w-full flex-1 py-8" 
+        className="w-full flex-1 py-8"
         style={{
           background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
         }}
@@ -33,16 +34,22 @@ export default function AboutNews() {
           >
             <h2 className="text-5xl font-extrabold mb-6">About JEB Incubator</h2>
             <p className="text-xl leading-relaxed max-w-3xl">
-              JEB Incubator is committed to fostering the next generation of innovative startups by providing mentorship, resources, and strategic support. Our mission is to create an environment where ideas thrive and entrepreneurs succeed.
+              JEB Incubator is committed to fostering the next generation of
+              innovative startups by providing mentorship, resources, and
+              strategic support. Our mission is to create an environment where
+              ideas thrive and entrepreneurs succeed.
             </p>
             <p className="mt-6 text-lg max-w-3xl">
-              With a network of industry experts, investors, and partners, JEB Incubator helps startups accelerate their growth, refine their business models, and scale effectively in competitive markets.
+              With a network of industry experts, investors, and partners, JEB
+              Incubator helps startups accelerate their growth, refine their
+              business models, and scale effectively in competitive markets.
             </p>
           </div>
         </div>
       </section>
+
       <section
-        className="w-full pt-6 pb-16 bg-white" 
+        className="w-full pt-6 pb-16"
         style={{
           background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
         }}
@@ -80,6 +87,7 @@ export default function AboutNews() {
                 required
               />
             </div>
+
             <div className="mb-6">
               <label htmlFor="message" className="block mb-2 font-semibold">
                 Message
@@ -93,13 +101,18 @@ export default function AboutNews() {
                 required
               ></textarea>
             </div>
+
             <button
               type="submit"
-              className="w-full bg-white text-[#F6AEAE] font-bold py-3 rounded-full hover:bg-gray-100 transition"
+              className="w-full text-white font-bold py-3 rounded-full shadow-lg transition"
+              style={{
+                background: "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+              }}
             >
               Send Message
             </button>
           </form>
+
           <div className="mt-10 text-center text-gray-700">
             <p>Email: contact@jebincubator.com</p>
             <p>Phone: +33 1 23 45 67 89</p>

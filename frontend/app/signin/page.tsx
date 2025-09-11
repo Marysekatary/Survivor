@@ -44,7 +44,7 @@ export default function SignUpPage() {
 
         if (meRes.ok) {
           const user = await meRes.json();
-          localStorage.setItem("role", user.role); // ✅ Sauvegarde du rôle
+          localStorage.setItem("role", user.role);
           if (user.role === "startup") {
             router.push("/startuparea/profile");
           } else if (user.role === "admin") {
@@ -72,67 +72,70 @@ export default function SignUpPage() {
         background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
       }}
     >
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
-        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-          Sign Up
-        </h2>
-        {error && <p className="text-red-500 text-center mb-4">{error}</p>}
+      <div
+        className="w-full max-w-md rounded-xl shadow-lg p-8 text-white"
+        style={{
+          background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+        }}
+      >
+        <h2 className="text-3xl font-bold mb-6 text-center">Sign Up</h2>
+        {error && <p className="text-red-200 text-center mb-4">{error}</p>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-gray-700 mb-1">Register as</label>
+            <label className="block mb-1 font-semibold">Register as</label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as "startup" | "admin")}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+              className="w-full px-4 py-2 rounded-lg border border-pink-200 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
             >
               <option value="startup">Startup</option>
               <option value="admin">Admin</option>
             </select>
           </div>
           <div>
-            <label className="block text-gray-700 mb-1">Email</label>
+            <label className="block mb-1 font-semibold">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="you@example.com"
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+              className="w-full px-4 py-2 rounded-lg border border-pink-200 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
             />
           </div>
           <div>
-            <label className="block text-gray-700 mb-1">Password</label>
+            <label className="block mb-1 font-semibold">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+              className="w-full px-4 py-2 rounded-lg border border-pink-200 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
             />
           </div>
           <div>
-            <label className="block text-gray-700 mb-1">Confirm Password</label>
+            <label className="block mb-1 font-semibold">Confirm Password</label>
             <input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+              className="w-full px-4 py-2 rounded-lg border border-pink-200 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
+            className="w-full py-2 rounded-full font-semibold shadow-md text-white transition"
+            style={{
+              background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+            }}
           >
             Sign Up
           </button>
         </form>
-        <p className="mt-4 text-center text-gray-600">
+        <p className="mt-6 text-center">
           Already have an account?{" "}
-          <a
-            href="/login"
-            className="text-purple-600 font-medium hover:underline"
-          >
+          <a href="/login" className="font-bold underline text-white">
             Log In
           </a>
         </p>

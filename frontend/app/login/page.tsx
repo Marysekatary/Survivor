@@ -52,7 +52,7 @@ export default function LoginPage() {
 
       if (meRes.ok) {
         const user = await meRes.json();
-        localStorage.setItem("role", user.role); // ✅ Sauvegarde du rôle
+        localStorage.setItem("role", user.role);
         if (user.role === "startup") {
           window.location.href = "/startuparea/profile";
         } else if (user.role === "admin") {
@@ -75,46 +75,49 @@ export default function LoginPage() {
         background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
       }}
     >
-      <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
-        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-          Log In
-        </h2>
-        {error && <p className="text-red-500 text-center mb-4">{error}</p>}
+      <div
+        className="w-full max-w-md rounded-xl shadow-lg p-8 text-white"
+        style={{
+          background: "linear-gradient(to right, #F6AEAE, #F6AEAE, #F6AEAE)",
+        }}
+      >
+        <h2 className="text-3xl font-bold mb-6 text-center">Log In</h2>
+        {error && <p className="text-red-200 text-center mb-4">{error}</p>}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-gray-700 mb-1">Email</label>
+            <label className="block mb-1 font-semibold">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="you@example.com"
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+              className="w-full px-4 py-2 rounded-lg border border-pink-200 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
             />
           </div>
           <div>
-            <label className="block text-gray-700 mb-1">Password</label>
+            <label className="block mb-1 font-semibold">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-400 focus:outline-none"
+              className="w-full px-4 py-2 rounded-lg border border-pink-200 text-gray-800 focus:ring-2 focus:ring-purple-400 outline-none"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-semibold"
+            className="w-full py-2 rounded-full font-semibold shadow-md text-white transition"
+            style={{
+              background: "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+            }}
           >
             Log In
           </button>
         </form>
-        <p className="mt-4 text-center text-gray-600">
+        <p className="mt-6 text-center">
           Don&apos;t have an account?{" "}
-          <a
-            href="/signin"
-            className="text-purple-600 font-medium hover:underline"
-          >
+          <a href="/signin" className="font-bold underline text-white">
             Sign Up
           </a>
         </p>

@@ -35,8 +35,17 @@ export default function ProjectsPage() {
   const [loading, setLoading] = useState(true);
   const [role, setRole] = useState<string | null>(null);
 
-  const [startupForm, setStartupForm] = useState({ name: "", description: "", website_url: "" });
-  const [projectForm, setProjectForm] = useState({ name: "", description: "", status: "", link: "" });
+  const [startupForm, setStartupForm] = useState({
+    name: "",
+    description: "",
+    website_url: "",
+  });
+  const [projectForm, setProjectForm] = useState({
+    name: "",
+    description: "",
+    status: "",
+    link: "",
+  });
 
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -59,17 +68,20 @@ export default function ProjectsPage() {
     }
     fetchData();
 
-    // récupérer le rôle depuis localStorage
     const storedRole = localStorage.getItem("role");
     setRole(storedRole);
   }, [BACKEND_URL]);
 
   async function deleteStartup(id: number) {
-    const res = await fetch(`${BACKEND_URL}/api/startups/${id}`, { method: "DELETE" });
+    const res = await fetch(`${BACKEND_URL}/api/startups/${id}`, {
+      method: "DELETE",
+    });
     if (res.ok) setStartups((prev) => prev.filter((s) => s.id !== id));
   }
   async function deleteProject(id: number) {
-    const res = await fetch(`${BACKEND_URL}/api/projects/${id}`, { method: "DELETE" });
+    const res = await fetch(`${BACKEND_URL}/api/projects/${id}`, {
+      method: "DELETE",
+    });
     if (res.ok) setProjects((prev) => prev.filter((p) => p.id !== id));
   }
 
@@ -139,7 +151,9 @@ export default function ProjectsPage() {
     (s) =>
       s.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       s.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      s.founders.some((f) => f.name.toLowerCase().includes(searchTerm.toLowerCase()))
+      s.founders.some((f) =>
+        f.name.toLowerCase().includes(searchTerm.toLowerCase())
+      )
   );
 
   const filteredProjects = projects.filter(
@@ -156,7 +170,9 @@ export default function ProjectsPage() {
       {/* Header */}
       <section
         className="text-center py-16"
-        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+        style={{
+          background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
+        }}
       >
         <h1 className="text-5xl font-extrabold mb-4 text-gray-800">
           {view === "startups" ? "Startups Catalog" : "Projects Catalog"}
@@ -165,7 +181,9 @@ export default function ProjectsPage() {
           <span
             onClick={() => setView("startups")}
             className={`cursor-pointer px-6 py-2 rounded-full font-semibold ${
-              view === "startups" ? "bg-[#F6AEAE] text-white" : "bg-transparent text-gray-800"
+              view === "startups"
+                ? "bg-[#F6AEAE] text-white"
+                : "bg-transparent text-gray-800"
             }`}
           >
             Startups
@@ -173,7 +191,9 @@ export default function ProjectsPage() {
           <span
             onClick={() => setView("projects")}
             className={`cursor-pointer px-6 py-2 rounded-full font-semibold ${
-              view === "projects" ? "bg-[#F6AEAE] text-white" : "bg-transparent text-gray-800"
+              view === "projects"
+                ? "bg-[#F6AEAE] text-white"
+                : "bg-transparent text-gray-800"
             }`}
           >
             Projects
@@ -190,11 +210,13 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Liste */}
+      {/* List */}
       <section
         id="export-section"
         className="py-16"
-        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+        style={{
+          background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
+        }}
       >
         <div className="max-w-6xl mx-auto px-6">
           {loading ? (
@@ -207,13 +229,17 @@ export default function ProjectsPage() {
                 {filteredStartups.map((s, idx) => (
                   <div
                     key={s.id}
-                    className={`rounded-2xl p-6 shadow-xl ${boxColors[idx % boxColors.length]} text-white`}
+                    className={`rounded-2xl p-6 shadow-xl ${
+                      boxColors[idx % boxColors.length]
+                    } text-white`}
                   >
                     <h3 className="text-2xl font-bold">{s.name}</h3>
                     <p>{s.description}</p>
                     <p className="text-sm mt-2">
                       <strong>Founders:</strong>{" "}
-                      {s.founders.length > 0 ? s.founders.map((f) => f.name).join(", ") : "—"}
+                      {s.founders.length > 0
+                        ? s.founders.map((f) => f.name).join(", ")
+                        : "—"}
                     </p>
                     <p className="text-sm mt-1">
                       <strong>Status:</strong>{" "}
@@ -221,13 +247,19 @@ export default function ProjectsPage() {
                         {s.project_status || "Unknown"}
                       </span>
                     </p>
-                    {s.website_url && <span className="text-sm block mt-2">🌐 Website</span>}
+                    {s.website_url && (
+                      <span className="text-sm block mt-2">🌐 Website</span>
+                    )}
                     <span className="text-sm block">📱 Social</span>
 
                     {role === "admin" && (
                       <button
                         onClick={() => deleteStartup(s.id)}
-                        className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
+                        className="mt-4 px-4 py-2 rounded-full text-sm text-white transition"
+                        style={{
+                          background:
+                            "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+                        }}
                       >
                         Delete
                       </button>
@@ -243,20 +275,28 @@ export default function ProjectsPage() {
               {filteredProjects.map((p, idx) => (
                 <div
                   key={p.id}
-                  className={`rounded-2xl p-6 shadow-xl ${boxColors[idx % boxColors.length]} text-white`}
+                  className={`rounded-2xl p-6 shadow-xl ${
+                    boxColors[idx % boxColors.length]
+                  } text-white`}
                 >
                   <h3 className="text-2xl font-bold">{p.name}</h3>
                   <p>{p.description}</p>
                   <p className="text-sm mt-2">
                     <strong>Status:</strong>{" "}
-                    <span className="bg-white/30 px-2 py-1 rounded-full">{p.status}</span>
+                    <span className="bg-white/30 px-2 py-1 rounded-full">
+                      {p.status}
+                    </span>
                   </p>
                   {p.link && <span className="text-sm block mt-2">🔗 Project Link</span>}
 
                   {role === "admin" && (
                     <button
                       onClick={() => deleteProject(p.id)}
-                      className="mt-4 px-4 py-2 rounded-full text-sm bg-red-400 text-white hover:bg-red-600 transition"
+                      className="mt-4 px-4 py-2 rounded-full text-sm text-white transition"
+                      style={{
+                        background:
+                          "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+                      }}
                     >
                       Delete
                     </button>
@@ -268,31 +308,39 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* Export */}
       <section
         className="py-16 text-center"
-        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+        style={{
+          background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
+        }}
       >
         <div className="flex justify-center gap-4">
           <button
             onClick={exportCSV}
-            className="px-6 py-2 bg-purple-500 text-white rounded-full hover:bg-purple-600 transition"
+            className="px-6 py-2 text-white rounded-full font-semibold shadow-md transition"
+            style={{
+              background: "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+            }}
           >
             Export CSV
           </button>
           <button
             onClick={exportPDF}
-            className="px-6 py-2 bg-purple-500 text-white rounded-full hover:bg-purple-600 transition"
+            className="px-6 py-2 text-white rounded-full font-semibold shadow-md transition"
+            style={{
+              background: "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+            }}
           >
             Export PDF
           </button>
         </div>
       </section>
 
-      {/* Formulaires */}
       <section
         className="py-16"
-        style={{ background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)" }}
+        style={{
+          background: "linear-gradient(to right, #EED5FB, #F8CACF, #EED5FB)",
+        }}
       >
         <div className="max-w-3xl mx-auto px-6 space-y-12">
           {view === "startups" ? (
@@ -305,25 +353,35 @@ export default function ProjectsPage() {
                 type="text"
                 placeholder="Name"
                 value={startupForm.name}
-                onChange={(e) => setStartupForm({ ...startupForm, name: e.target.value })}
+                onChange={(e) =>
+                  setStartupForm({ ...startupForm, name: e.target.value })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <textarea
                 placeholder="Description"
                 value={startupForm.description}
-                onChange={(e) => setStartupForm({ ...startupForm, description: e.target.value })}
+                onChange={(e) =>
+                  setStartupForm({ ...startupForm, description: e.target.value })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <input
                 type="text"
                 placeholder="Website URL"
                 value={startupForm.website_url}
-                onChange={(e) => setStartupForm({ ...startupForm, website_url: e.target.value })}
+                onChange={(e) =>
+                  setStartupForm({ ...startupForm, website_url: e.target.value })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <button
                 type="submit"
-                className="w-full py-2 rounded-full bg-purple-500 text-white font-semibold hover:bg-purple-600 transition"
+                className="w-full py-2 rounded-full text-white font-semibold transition"
+                style={{
+                  background:
+                    "linear-gradient(to right,  #F8CACF, #F8CACF, #F8CACF)",
+                }}
               >
                 Create Startup
               </button>
@@ -338,32 +396,47 @@ export default function ProjectsPage() {
                 type="text"
                 placeholder="Name"
                 value={projectForm.name}
-                onChange={(e) => setProjectForm({ ...projectForm, name: e.target.value })}
+                onChange={(e) =>
+                  setProjectForm({ ...projectForm, name: e.target.value })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <textarea
                 placeholder="Description"
                 value={projectForm.description}
-                onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
+                onChange={(e) =>
+                  setProjectForm({
+                    ...projectForm,
+                    description: e.target.value,
+                  })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <input
                 type="text"
                 placeholder="Status"
                 value={projectForm.status}
-                onChange={(e) => setProjectForm({ ...projectForm, status: e.target.value })}
+                onChange={(e) =>
+                  setProjectForm({ ...projectForm, status: e.target.value })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <input
                 type="text"
                 placeholder="Link"
                 value={projectForm.link}
-                onChange={(e) => setProjectForm({ ...projectForm, link: e.target.value })}
+                onChange={(e) =>
+                  setProjectForm({ ...projectForm, link: e.target.value })
+                }
                 className="w-full px-4 py-2 rounded-lg border focus:ring"
               />
               <button
                 type="submit"
-                className="w-full py-2 rounded-full bg-purple-500 text-white font-semibold hover:bg-purple-600 transition"
+                className="w-full py-2 rounded-full text-white font-semibold transition"
+                style={{
+                  background:
+                    "linear-gradient(to right, #F8CACF, #F8CACF, #F8CACF)",
+                }}
               >
                 Create Project
               </button>
