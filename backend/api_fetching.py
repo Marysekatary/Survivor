@@ -11,7 +11,7 @@ async def fetch_data_from_url_async(url: str, headers: dict, retries: int = 2) -
                 resp.raise_for_status()
                 return resp.json()
         except httpx.HTTPStatusError as e:
-            # server-side error → retry (if room)
+            # server-side error -> retry
             status = e.response.status_code if e.response else None
             if status and status >= 500 and attempt < retries - 1:
                 await asyncio.sleep(2 * (2 ** attempt))
